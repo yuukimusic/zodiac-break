@@ -1,0 +1,25 @@
+{
+ "name": "Zodiac Break",
+ "short_name": "Zodiac Break",
+ "id": "./?icon=scorpio",
+ "start_url": "./?icon=scorpio",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#12082a",
+ "theme_color": "#170b30",
+ "icons": [
+  {
+   "src": "icons/scorpio-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icons/scorpio-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

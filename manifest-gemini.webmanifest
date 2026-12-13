@@ -1,0 +1,25 @@
+{
+ "name": "Zodiac Break",
+ "short_name": "Zodiac Break",
+ "id": "./?icon=gemini",
+ "start_url": "./?icon=gemini",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#12082a",
+ "theme_color": "#170b30",
+ "icons": [
+  {
+   "src": "icons/gemini-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icons/gemini-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

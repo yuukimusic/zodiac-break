@@ -1,0 +1,25 @@
+{
+ "name": "Zodiac Break",
+ "short_name": "Zodiac Break",
+ "id": "./?icon=aquarius",
+ "start_url": "./?icon=aquarius",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#12082a",
+ "theme_color": "#170b30",
+ "icons": [
+  {
+   "src": "icons/aquarius-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icons/aquarius-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
