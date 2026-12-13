@@ -64,6 +64,12 @@ label.row{cursor:pointer}
 h2{font-size:15px;margin:18px 0 0;font-weight:900}
 .btns{display:flex;gap:8px;margin-top:6px}
 .btns button{flex:1;height:44px;border-radius:10px;background:#e2d6f7;font-size:14px;font-weight:800}
+#upd{position:absolute;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));max-width:440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f6efff;color:#24123f;border-radius:14px;padding:8px 8px 8px 16px;font-size:14px;font-weight:800;box-shadow:0 6px 0 #0b0418;animation:up .3s ease-out}
+#upd[hidden]{display:none}
+#upd button{height:44px;padding:0 18px;border-radius:10px;background:var(--red);color:#fff;font-size:15px;font-weight:900}
+@keyframes up{from{transform:translateY(20px);opacity:0}}
+@media (prefers-reduced-motion:reduce){#upd{animation:none}}
+.ver{margin:2px 0 0;font-size:12px;color:#7d6aa3}
 #icons,#howto{position:absolute;inset:0;overflow:auto;touch-action:pan-y;background:var(--ink);color:#24123f;padding:max(24px,env(safe-area-inset-top)) 18px 28px;display:flex;justify-content:center}
 #icons[hidden],#howto[hidden]{display:none}
 #icons .in,#howto .in{width:100%;max-width:480px}
@@ -104,6 +110,8 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
   <button class="menu" aria-disabled="true">コレクション<small>準備中</small></button>
   <button class="menu" aria-disabled="true">ガチャ<small>準備中</small></button>
   <button class="menu" id="openSet">設定<small>速さ・効果音など</small></button>
+  <p class="ver" id="ver"></p>
+  <div id="upd" hidden><span>新しいバージョンがあります</span><button id="updBtn">更新</button></div>
  </section>
  <section id="settings" hidden><div class="in">
   <div class="head"><h1>設定</h1><button class="back" id="back">もどる</button></div>
@@ -524,8 +532,8 @@ function draw(dt){
   for(const i of S.items){const sw=Math.sin(now*5+(i.ph||0));g.save();g.translate(i.x+sw*2.5,i.y);g.rotate(sw*.18);g.drawImage(badge(i.k,k),-15,-15,30,30);g.restore()}
   const w=padW(),x=S.px-w/2,blink=S.wideT>0&&S.wideT<3&&S.wideT%.4<.2;flash=Math.max(0,flash-dt*6);
   if(S.gunT>0)for(const q of [x+2,x+w-8])box(q,PY-5+flash*2,6,7,2,'#22b35e');
+    if(S.magT>0){const a=.5+.15*Math.sin(now*6);g.globalAlpha=a*.6;box(x-9,PY-9+flash*2,w+18,PH+18,14,'#ff3b3b');g.globalAlpha=a;box(x-5,PY-5+flash*2,w+10,PH+10,11,'#ff3b3b');g.globalAlpha=1}
   const wideOn=S.wide>0&&!hotNow;if(wideOn){g.globalAlpha=.35+.15*Math.sin(now*6);box(x-3,PY-3+flash*2,w+6,PH+6,9,'#c9a7ff');g.globalAlpha=1}
-  if(S.magT>0){g.globalAlpha=.45+.25*Math.sin(now*9);g.strokeStyle='#ff3b3b';g.lineWidth=2.5;g.beginPath();g.ellipse(S.px,PY+PH/2,w/2+12,PH+8,0,0,7);g.stroke();g.globalAlpha=1}
   box(x,PY+flash*2,w,PH,6,hotNow?'#b8860b':wideOn?'#8d6cd6':'#9e98ad');box(x,PY+flash*2,w,PH-3,6,blink?'#ffffff':hotNow?'#ffd23f':wideOn?'#c9a7ff':'#eeeaf5');box(x+8,PY+2+flash*2,w-16,2.5,1,'rgba(255,255,255,.6)');
   for(const b of S.balls){
     if(!S.stuck){g.fillStyle=S.fever>0?'rgba(255,210,63,.5)':S.pierceT>0?'rgba(255,138,31,.5)':b.g?'rgba(155,226,45,.35)':'rgba(246,239,255,.22)';for(let i=1;i<4;i++){g.beginPath();g.arc(b.x-b.dx*i*6,b.y-b.dy*i*6,rad()-i,0,7);g.fill()}}
@@ -555,7 +563,20 @@ function start(d){
   if(d&&d.v===4&&d.blocks&&d.balls&&d.mode!=='over'&&d.mode!=='title'){S=d;index();S.resumable=1;setMode('pause')}else resume();
   size();const ro=new ResizeObserver(size);ro.observe(app);requestAnimationFrame(t=>{last=t;frame(t)});
 }
-try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+// ---- オフライン用の仕組みと、更新のお知らせ（タイトル画面でだけ出す）
+const VER='1.1';$('ver').textContent='ver '+VER;
+let waiting=null,reloading=false;
+const showUpd=()=>{$('upd').hidden=!(waiting&&!$('title').hidden)};
+new MutationObserver(showUpd).observe($('title'),{attributes:true,attributeFilter:['hidden']});
+$('updBtn').onclick=()=>{if(!waiting)return;save();$('updBtn').textContent='更新中…';waiting.postMessage('skip')};
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!window.claude){
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloading){reloading=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    const found=w=>{if(!w)return;const ok=()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){waiting=w;showUpd()}};ok();w.addEventListener('statechange',ok)};
+    found(reg.waiting);found(reg.installing);reg.addEventListener('updatefound',()=>found(reg.installing));
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
+  }).catch(()=>{});
+}}catch(e){}
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>S);
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
