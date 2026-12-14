@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zodiac Break</title>
-<meta name="claude:search" content="Zodiac Break。スマホ縦画面で片手で遊ぶ、紫の盤面と12星座がモチーフのブロック崩し。親指でバーを動かして球を打ち返し、小さな光るタイル風ブロックの大群を爆弾やフィーバーでまとめて割る。タイトル画面からループモードを選んで、迫ってくる壁に耐えながらハイスコアを狙う。バーが伸びる、球が増える、貫通などのアイテムあり。Breakout, Arkanoid, brick breaker.">
+<meta name="claude:search" content="Zodiac Break。遊び方スライドつきの、スマホ縦画面で片手で遊ぶ、紫の盤面と12星座がモチーフのブロック崩し。親指でバーを動かして球を打ち返し、小さな光るタイル風ブロックの大群を爆弾やフィーバーでまとめて割る。タイトル画面からループモードを選んで、迫ってくる壁に耐えながらハイスコアを狙う。バーが伸びる、球が増える、貫通などのアイテムあり。Breakout, Arkanoid, brick breaker.">
 <meta name="theme-color" content="#170b30">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -70,6 +70,36 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
 @keyframes up{from{transform:translateY(20px);opacity:0}}
 @media (prefers-reduced-motion:reduce){#upd{animation:none}}
 .ver{margin:2px 0 0;font-size:12px;color:#7d6aa3}
+.pair{display:flex;gap:10px;width:100%;max-width:340px}
+.pair .menu{flex:1;justify-content:center;padding:0 10px}
+#tut{position:absolute;inset:0;background:#12082a;color:#f6efff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);touch-action:pan-x}
+#tut[hidden]{display:none}
+.tbar{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 18px}
+.tbar b{font-size:17px}
+#dots{flex:1;display:flex;gap:6px;justify-content:center}
+#dots i{width:7px;height:7px;border-radius:50%;background:#4a3a6e}
+#dots i.on{background:#ffd23f}
+#skip{height:44px;padding:0 12px;background:none;color:var(--sub);font-size:14px;font-weight:700}
+.slides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;overflow-y:auto;padding:6px 22px 16px;display:flex;flex-direction:column;align-items:center}
+.slide svg{width:100%;max-width:380px;aspect-ratio:300/170;border-radius:14px;background:#1d0f3b;flex:none}
+.slide h2{font-size:22px;margin:16px 0 6px;width:100%;max-width:380px}
+.slide p{margin:0;font-size:15px;line-height:1.65;color:#e4d9f7;width:100%;max-width:380px}
+.slide .big{width:120px;height:120px;border-radius:28px;margin-top:20px}
+.slide .wide{max-width:380px}
+.tItems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;width:100%;max-width:380px;margin-top:12px;font-size:13px}
+.tItems span{display:flex;align-items:center;gap:7px}
+.tItems img{width:30px;height:30px;flex:none}
+.tnav{display:flex;gap:10px;padding:8px 16px max(14px,env(safe-area-inset-bottom))}
+.tnav button{flex:1;height:50px;border-radius:12px;background:#3a2270;color:#f6efff;font-size:16px;font-weight:800}
+.tnav #tNext{background:var(--red)}
+.tnav button:disabled{opacity:.35}
+#toast{position:absolute;top:calc(58px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(246,239,255,.96);color:#24123f;border-radius:14px;padding:8px 16px 8px 8px;box-shadow:0 5px 0 #0b0418;pointer-events:none;max-width:calc(100% - 24px);animation:up .25s ease-out}
+#toast[hidden]{display:none}
+#toast img{width:38px;height:38px;flex:none}
+#toast small{display:block;font-size:11px;font-weight:900;color:#8b4dff}
+#toast b{font-size:14px;white-space:nowrap}
 #icons,#howto{position:absolute;inset:0;overflow:auto;touch-action:pan-y;background:var(--ink);color:#24123f;padding:max(24px,env(safe-area-inset-top)) 18px 28px;display:flex;justify-content:center}
 #icons[hidden],#howto[hidden]{display:none}
 #icons .in,#howto .in{width:100%;max-width:480px}
@@ -109,7 +139,7 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
   <button class="menu main" id="loop">ループモード<small id="loopSub">ハイスコアを狙う</small></button>
   <button class="menu" aria-disabled="true">コレクション<small>準備中</small></button>
   <button class="menu" aria-disabled="true">ガチャ<small>準備中</small></button>
-  <button class="menu" id="openSet">設定<small>速さ・効果音など</small></button>
+  <div class="pair"><button class="menu" id="openTut">遊び方</button><button class="menu" id="openSet">設定</button></div>
   <p class="ver" id="ver"></p>
   <div id="upd" hidden><span>新しいバージョンがあります</span><button id="updBtn">更新</button></div>
  </section>
@@ -122,6 +152,20 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
   <h2>アイテム一覧</h2>
   <div id="items"></div>
  </div></section>
+ <section id="tut" hidden aria-label="遊び方">
+  <div class="tbar"><b>遊び方</b><span id="dots"></span><button id="skip">スキップ</button></div>
+  <div class="slides" id="slides">
+   <div class="slide"><svg id="ill0" viewBox="0 0 300 170" aria-hidden="true"></svg><h2>基本操作</h2><p>画面のどこでも、指を左右に動かすとバーが動きます。指を離すと球を発射。跳ね返してブロックを割ろう。</p></div>
+   <div class="slide"><svg id="ill1" viewBox="0 0 300 170" aria-hidden="true"></svg><h2>迫ってくる壁</h2><p>壁は少しずつ降りてきます。下の線に届くと♡を1つ使って、下の8段を吹き飛ばします。球を落としても♡−1。♡がなくなるとゲームオーバー。</p></div>
+   <div class="slide"><svg id="ill2" viewBox="0 0 300 170" aria-hidden="true"></svg><h2>リセットライン</h2><p>壁の中の緑のラインが下の線まで届くと♡＋1。そのとき球は1個に戻り、アイテムの効果も切れます。設定でオフにもできます。</p></div>
+   <div class="slide"><svg id="ill3" viewBox="0 0 300 170" aria-hidden="true"></svg><h2>フィーバー</h2><p>ブロックを割るほど上のゲージがたまります。満タンになると5秒間のフィーバー。球が大きく金色になって、鉄ブロックまで全部つらぬきます。</p></div>
+   <div class="slide"><svg id="ill4" viewBox="0 0 300 170" aria-hidden="true"></svg><h2>爆弾ブロック</h2><p>黒い爆弾は、まわりのブロックごと吹き飛ばします。白い大爆弾は範囲が約2倍。爆弾同士は誘爆するので、列になった爆弾を狙おう。</p></div>
+   <div class="slide"><h2>アイテム</h2><p>割ったブロックから星座のバッジが落ちてきます。バーで受け止めると効果が出ます。</p><div class="tItems" id="tItems"></div></div>
+   <div class="slide"><img class="big" alt="" src="icons/ball-192.png"><h2>準備OK！</h2><p>迫ってくる壁に、どこまで耐えられるか挑戦しよう。遊び方は、タイトル画面の「遊び方」からいつでも見られます。</p><button class="wide main" id="tutEnd">はじめる</button></div>
+  </div>
+  <div class="tnav"><button id="tPrev">前へ</button><button id="tNext">次へ</button></div>
+ </section>
+ <div id="toast" hidden aria-live="polite"><img id="toastImg" alt=""><div><small>NEW！</small><b id="toastTxt"></b></div></div>
  <section id="icons" hidden><div class="in">
   <div class="head"><h1>アイコン</h1><button class="back" id="backIcons">もどる</button></div>
   <p class="note">ガチャやダンジョンのクリアで、12星座のアイコンが手に入ります。</p>
@@ -273,7 +317,7 @@ function setMode(m){
   const t={pause:['一時停止中',`ループモード・${S.depth}${U()}地点。閉じても続きから遊べます。`,'つづける','最初からやり直す'],
     over:['ゲームオーバー',`${S.depth}${U()}・スコア ${S.score.toLocaleString()}（最高 ${best.depth}${U()}・${best.score.toLocaleString()}）`,'もう一度','']}[m];
   $('panel').hidden=!t;$('title').hidden=m!=='title';$('settings').hidden=true;$('pause').style.visibility=m==='play'||m==='wait'?'visible':'hidden';
-  if(m!=='play'&&m!=='wait'){touch=null;keys={}}
+  if(m!=='play'&&m!=='wait'){touch=null;keys={};toastQ=[];clearTimeout(toastT);toastT=0;$('toast').hidden=true}
   if(t){$('ttl').textContent=t[0];$('msg').textContent=t[1];$('go').textContent=t[2];$('alt').textContent=t[3];$('alt').style.display=t[3]?'':'none'}
   if(m==='title'){$('rec').textContent=best.depth?`最高記録 ${best.depth}段・${best.score.toLocaleString()}`:'';$('loopSub').textContent=S.resumable?`つづきから ${S.depth}段`:'ハイスコアを狙う'}
   save();
@@ -283,14 +327,49 @@ $('go').onclick=()=>{
   if(S.mode==='over')newGame();
   setMode(S.stuck?'play':'wait');
 };
-$('loop').onclick=()=>{wake();if(!S.resumable)newGame();S.resumable=0;setMode(S.stuck?'play':'wait')};
+$('loop').onclick=()=>{wake();const run=()=>{if(!S.resumable)newGame();S.resumable=0;setMode(S.stuck?'play':'wait')};if(!opt.tutDone&&!S.resumable)openTut(run);else run()};
 $('toTitle').onclick=()=>{if(S.mode==='over')newGame();else S.resumable=1;setMode('title')};
 let setFrom='title';
 function openSet(){setFrom=S.mode;$('title').hidden=true;$('panel').hidden=true;$('settings').hidden=false;$('settings').scrollTop=0}
 $('openSet').onclick=openSet;$('toSet').onclick=openSet;
 $('back').onclick=()=>setMode(setFrom);
 for(const b of document.querySelectorAll('.menu[aria-disabled=true]'))b.onclick=e=>e.preventDefault();
-const busy=()=>!$('panel').hidden||!$('title').hidden||!$('settings').hidden||!$('icons').hidden||!$('howto').hidden;
+const busy=()=>!$('panel').hidden||!$('title').hidden||!$('settings').hidden||!$('icons').hidden||!$('howto').hidden||!$('tut').hidden;
+// ---- 遊び方スライド
+{
+  const B=['#ff3b3b','#2f7bff','#ffd400','#22c55e','#c38bff','#ff5fb4','#ff8a1f'];
+  const blk=(x,y,c,w=20,h=10)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${c}"/><rect x="${x+2}" y="${y+1.5}" width="${w-6}" height="1.5" fill="#fff" opacity=".5"/>`;
+  const rows=(y0,n,skip=()=>false)=>{let o='';for(let r=0;r<n;r++)for(let c=0;c<13;c++)if(!skip(c,r))o+=blk(10+c*22,y0+r*11,B[(c+r*3)%7]);return o};
+  const bar=(x,y,w=54,c='#eeeaf5')=>`<rect x="${x}" y="${y}" width="${w}" height="8" rx="4" fill="${c}"/>`;
+  const ball=(x,y,r=5,c='#fff')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+  const line=y=>`<rect x="0" y="${y}" width="300" height="2" fill="#ff4f9a"/>`;
+  const heart=(x,y,t,c='#ff3fa0')=>`<text x="${x}" y="${y}" font-size="16" font-weight="900" fill="${c}">${t}</text>`;
+  const ill=[
+    rows(10,3)+ball(170,96)+`<path d="M170 96 L190 60" stroke="#fff" stroke-width="2" stroke-dasharray="3 4" opacity=".6"/>`+bar(122,140)+`<path d="M104 144h-14m0 0l6-5m-6 5l6 5M206 144h14m0 0l-6-5m6 5l-6 5" stroke="#ffd23f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="149" cy="160" r="7" fill="#ffd23f" opacity=".5"/>`,
+    rows(10,8,(c,r)=>r>5&&(c+r)%3==0)+`<path d="M150 106v14m-5-5l5 5 5-5" stroke="#c9b6ec" stroke-width="2" fill="none"/>`+line(124)+heart(250,150,'♥ −1')+`<circle cx="70" cy="96" r="22" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/><circle cx="130" cy="92" r="14" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>`+bar(122,150),
+    rows(10,3)+`<rect x="0" y="45" width="300" height="3" rx="1.5" fill="#7ef0b0"/>`+rows(50,2)+`<path d="M150 80v30m-6-6l6 6 6-6" stroke="#7ef0b0" stroke-width="3" fill="none"/>`+line(124)+heart(232,112,'♥ +1','#7ef0b0')+ball(150,140)+bar(122,150),
+    `<rect x="10" y="8" width="280" height="6" rx="3" fill="#000" opacity=".35"/><rect x="10" y="8" width="280" height="6" rx="3" fill="#ffd23f"/>`+rows(22,4,(c,r)=>c>=5&&c<=7)+`<path d="M160 150 L160 70" stroke="#ffd23f" stroke-width="16" stroke-linecap="round" opacity=".3"/>`+ball(160,74,9,'#ffd23f')+bar(126,150,64,'#ffd23f'),
+    rows(10,6,(c,r)=>(c==3&&r==2)||(c==9&&r==3))+`<rect x="76" y="32" width="20" height="10" rx="2" fill="#1b1b1b"/><path d="M86 33l1.5 3 3 .5-2 2 .5 3-3-1.5-3 1.5.5-3-2-2 3-.5z" fill="#fff"/><rect x="208" y="43" width="20" height="10" rx="2" fill="#fff"/><path d="M218 44l1.5 3 3 .5-2 2 .5 3-3-1.5-3 1.5.5-3-2-2 3-.5z" fill="#111"/><circle cx="86" cy="37" r="30" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/><circle cx="218" cy="48" r="50" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>`+ball(110,110)+bar(122,150)];
+  ill.forEach((h,i)=>{const el=$('ill'+i);if(el)el.innerHTML=h});
+  $('tItems').innerHTML=$('items').innerHTML;
+  const sl=$('slides'),N=sl.children.length;let cur=0,after=null;
+  $('dots').innerHTML='<i></i>'.repeat(N);
+  const paint=()=>{[...$('dots').children].forEach((d,i)=>d.className=i===cur?'on':'');$('tPrev').disabled=cur===0;$('tNext').style.visibility=cur===N-1?'hidden':'visible'};
+  const go=i=>{cur=clamp(i,0,N-1);sl.children[cur].scrollIntoView({behavior:calm?'auto':'smooth',block:'nearest',inline:'start'});paint()};
+  sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==cur){cur=i;paint()}},{passive:true});
+  $('tPrev').onclick=()=>go(cur-1);$('tNext').onclick=()=>go(cur+1);
+  addEventListener('keydown',e=>{if($('tut').hidden)return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+  const close=()=>{$('tut').hidden=true;opt.tutDone=1;store('bk-opt',opt);const f=after;after=null;if(f)f();else setMode('title')};
+  $('skip').onclick=close;$('tutEnd').onclick=close;
+  window.openTut=fn=>{after=fn||null;$('tutEnd').textContent=fn?'はじめる':'とじる';$('title').hidden=true;$('tut').hidden=false;sl.scrollLeft=0;cur=0;paint()};
+  $('openTut').onclick=()=>openTut();
+}
+// ---- アイテムを初めて取ったときのお知らせ
+let toastQ=[],toastT=0;
+function newItem(k){opt.seen=opt.seen||[];if(opt.seen.includes(k))return;opt.seen.push(k);store('bk-opt',opt);toastQ.push(k);if(!toastT)nextToast()}
+function nextToast(){const k=toastQ.shift();if(!k){$('toast').hidden=true;toastT=0;return}
+  try{$('toastImg').src=badge(k,2).toDataURL()}catch(e){}bk=0;$('toastTxt').textContent=`${ITEMS[k][0]}・${ITEMS[k][1]}`;$('toast').hidden=true;void $('toast').offsetWidth;$('toast').hidden=false;
+  toastT=setTimeout(()=>{toastT=0;nextToast()},2500)}
 // ---- アイコン：白い球はいつでも、12星座は手に入れたもの（opt.owned）だけ
 const ICONS=[['ball','白い球'],['aries','牡羊座'],['taurus','牡牛座'],['gemini','双子座'],['cancer','蟹座'],['leo','獅子座'],['virgo','乙女座'],['libra','天秤座'],['scorpio','蠍座'],['sagittarius','射手座'],['capricorn','山羊座'],['aquarius','水瓶座'],['pisces','魚座']];
 const iconNow=()=>{const q=new URLSearchParams(location.search).get('icon');return ICONS.some(i=>i[0]===q)?q:'ball'};
@@ -411,7 +490,7 @@ function take(k){
   if(k==='R')thunder();
   if(k==='G')S.wall=1;
   if(k==='L')S.lives++;
-  S.score+=50;tone(660,.16,.09,'triangle',1320);pops=pops.filter(p=>!p.i);pops.push({x:clamp(S.px,60,W-60),y:PY-26,t:1.3,s:ITEMS[k][1],i:1});
+  S.score+=50;newItem(k);tone(660,.16,.09,'triangle',1320);pops=pops.filter(p=>!p.i);pops.push({x:clamp(S.px,60,W-60),y:PY-26,t:1.3,s:ITEMS[k][1],i:1});
 }
 function unit(b){
   let m=Math.hypot(b.dx,b.dy)||1;b.dx/=m;b.dy/=m;
@@ -564,7 +643,7 @@ function start(d){
   size();const ro=new ResizeObserver(size);ro.observe(app);requestAnimationFrame(t=>{last=t;frame(t)});
 }
 // ---- オフライン用の仕組みと、更新のお知らせ（タイトル画面でだけ出す）
-const VER='1.1';$('ver').textContent='ver '+VER;
+const VER='1.2';$('ver').textContent='ver '+VER;
 let waiting=null,reloading=false;
 const showUpd=()=>{$('upd').hidden=!(waiting&&!$('title').hidden)};
 new MutationObserver(showUpd).observe($('title'),{attributes:true,attributeFilter:['hidden']});
