@@ -62,6 +62,20 @@ label.row{cursor:pointer}
 .isle svg{transition:transform .12s}
 .isle .bob{animation:bob 4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px)}}
+.isles .trio{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.trio .isle svg{max-width:130px}
+.trio .isle b{font-size:14px}
+.trio .isle small{font-size:11px;text-align:center;line-height:1.3}
+#ask{position:fixed;inset:0;background:rgba(8,3,20,.72);display:grid;place-items:center;padding:20px;z-index:5}
+#ask[hidden]{display:none}
+.askc{width:100%;max-width:340px;background:#f6efff;color:#24123f;border-radius:20px;padding:20px 18px 16px;text-align:center;box-shadow:0 8px 0 #0b0418;animation:up .2s ease-out}
+#askIcon{width:72px;height:72px;margin:0 auto 10px}
+#askIcon img,#askIcon i{width:72px;height:72px;display:block;border-radius:50%}
+.askc b{font-size:19px;display:block;line-height:1.35}
+.askc p{margin:6px 0 0;font-size:14px;color:#4a3a6e}
+.askb{display:flex;gap:10px;margin-top:16px}
+.askb button{flex:1;height:50px;border-radius:12px;background:#e2d6f7;font-size:16px;font-weight:800}
+.askb #askGo{background:var(--red);color:#fff;box-shadow:0 4px 0 #5a24c2}
 .mmsg{text-align:center;min-height:22px;color:#ffd6e7;font-size:14px;font-weight:800;margin:8px 0 0}
 #title,#settings,#dif{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow:auto;touch-action:pan-y;padding:max(24px,env(safe-area-inset-top)) 18px 24px}
 #title{background:rgba(23,11,48,.84);justify-content:center;gap:10px}
@@ -185,6 +199,7 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
   <div class="mhead"><button class="back" id="mapBack">もどる</button><b>ダンジョン</b><span></span></div>
   <div class="isles" id="isles"></div>
   <p class="mmsg" id="mapMsg" aria-live="polite"></p>
+  <div id="ask" hidden><div class="askc" role="dialog" aria-labelledby="askT"><div id="askIcon"></div><b id="askT"></b><p id="askP"></p><div class="askb"><button id="askNo">やめる</button><button id="askGo">挑戦する</button></div></div></div>
  </section>
  <section id="dif" hidden>
   <div class="logo"><b>ループモード</b></div>
@@ -386,7 +401,9 @@ function startLoop(c){wake();if(S&&S.mode==='title')save();const s=canResume(c);
   if(!opt.tutDone&&!s){$('dif').hidden=true;openTut(run)}else run()}
 // ---- ダンジョン選択（季節の惑星）。北極星→冬→春→夏→秋の順に解禁。北の空は春夏秋冬をすべてクリアで解禁
 const ISLES=[
- {id:'polaris',name:'北極星',total:1,wide:1},
+ {id:'week',name:'曜日の惑星',special:1,need:'北極星をクリアで解禁',prev:'polaris'},
+ {id:'polaris',name:'北極星',total:1},
+ {id:'zodiac',name:'十二星座の惑星',special:1,need:'北極星をクリアで解禁',prev:'polaris'},
  {id:'winter',name:'冬の惑星',total:13,need:'北極星をクリアで解禁',prev:'polaris'},
  {id:'spring',name:'春の惑星',total:10,need:'冬で1ステージクリアで解禁',prev:'winter'},
  {id:'summer',name:'夏の惑星',total:14,need:'春で1ステージクリアで解禁',prev:'spring'},
@@ -402,21 +419,39 @@ function isleArt(id){
    spring:base('#8fc77a','#5a4030','#46301f')+`<ellipse cx="80" cy="88" rx="66" ry="15" fill="#a7dd8a"/><rect x="50" y="58" width="6" height="30" rx="2" fill="#6b4a33"/><circle cx="53" cy="52" r="22" fill="#ffb3d1"/><circle cx="40" cy="60" r="12" fill="#ffc6dc"/><circle cx="68" cy="58" r="13" fill="#ff9fc4"/><rect x="106" y="66" width="5" height="22" rx="2" fill="#6b4a33"/><circle cx="108" cy="60" r="16" fill="#ffc6dc"/><circle cx="120" cy="66" r="9" fill="#ffb3d1"/><g fill="#ffd6e7"><circle cx="82" cy="28" r="2"/><circle cx="94" cy="14" r="1.6"/><circle cx="72" cy="8" r="1.6"/></g>`,
    summer:base('#3aa0c8','#3e3a6a','#2f2b56')+`<ellipse cx="80" cy="88" rx="66" ry="15" fill="#4fc3e8"/><ellipse cx="56" cy="86" rx="26" ry="8" fill="#f1dca0"/><g stroke="#3aa05a" stroke-width="3" stroke-linecap="round"><path d="M106 88V38M118 88V52"/></g><g fill="#5fd06e"><path d="M106 48l14-6-12 10zM106 62l-12-6 12 2zM118 58l12-6-10 10z"/></g><rect x="110" y="54" width="5" height="9" rx="1" fill="#ff5fb4"/><rect x="100" y="66" width="5" height="9" rx="1" fill="#ffd400"/><path d="M10 8q60 20 140 -6" stroke="#c9b6ec" stroke-width="14" opacity=".14" fill="none"/>`,
    autumn:base('#c9a35a','#5a3a2a','#46301f')+`<ellipse cx="80" cy="88" rx="66" ry="15" fill="#d9b86a"/><rect x="56" y="60" width="6" height="28" rx="2" fill="#5a3a24"/><circle cx="59" cy="52" r="20" fill="#e8553a"/><circle cx="46" cy="60" r="11" fill="#ff8a1f"/><circle cx="72" cy="58" r="11" fill="#d23a2a"/><g stroke="#f4e3b0" stroke-width="2" stroke-linecap="round"><path d="M108 88q-4-20 4-34M116 88q0-18 8-30M100 88q-8-16-4-28"/></g><circle cx="114" cy="18" r="14" fill="#fff6d6"/>`,
+   week:`<ellipse cx="80" cy="96" rx="52" ry="13" fill="#3a2a78"/><path d="M28 96q52 34 104 0" fill="#24164e"/><ellipse cx="80" cy="70" rx="64" ry="18" fill="none" stroke="#c9b6ec" stroke-width="1.5" opacity=".5"/><circle cx="64" cy="62" r="20" fill="#ff8a1f"/><circle cx="64" cy="62" r="27" fill="#ff8a1f" opacity=".18"/><path d="M104 46a14 14 0 1 0 0 26a10 10 0 1 1 0-26z" fill="#f4f0ff"/>${['#ff3b3b','#2f7bff','#22c55e','#ffd400','#ff5fb4','#c38bff'].map((c,i)=>{const a=i/6*Math.PI*2+.6;return `<circle cx="${(80+Math.cos(a)*64).toFixed(1)}" cy="${(70+Math.sin(a)*18).toFixed(1)}" r="5" fill="${c}"/>`}).join('')}`,
+   zodiac:`<ellipse cx="80" cy="96" rx="52" ry="13" fill="#3a2a78"/><path d="M28 96q52 34 104 0" fill="#24164e"/><circle cx="80" cy="64" r="24" fill="#2c1d58"/><path d="M80 48l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#ffd23f"/>${['#ffb3d1','#ff8a1f','#9be22d','#ff3b3b','#ffd400','#e91e8c','#c9a7ff','#22b35e','#ffffff','#9a5b2e','#5fd4f5','#2f6bff'].map((c,i)=>{const a=i/12*Math.PI*2-Math.PI/2;return `<circle cx="${(80+Math.cos(a)*50).toFixed(1)}" cy="${(64+Math.sin(a)*34).toFixed(1)}" r="6" fill="${c}" stroke="#fff" stroke-width="1.5"/>`}).join('')}`,
    north:base('#9fc4e0','#3a3a6e','#2a2a56')+`<ellipse cx="80" cy="88" rx="66" ry="15" fill="#e8f0ff"/><path d="M20 30q30-26 60-8t60-6" stroke="#5fe0a8" stroke-width="10" fill="none" opacity=".45" stroke-linecap="round"/><path d="M26 44q30-20 56-6t56-8" stroke="#7ef0d0" stroke-width="6" fill="none" opacity=".35" stroke-linecap="round"/><path d="M60 90l12-38 12 38z" fill="#2f6f6a"/><path d="M84 90l10-30 10 30z" fill="#2f5f7a"/><path d="M64 76q8-5 16 0M88 78q6-4 12 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`};
   return art[id];
 }
+const WEEK=[['日','太陽','橙','#ff8a1f'],['月','月','紫','#c38bff'],['火','火星','赤','#ff3b3b'],['水','水星','青','#2f7bff'],['木','木星','緑','#22c55e'],['金','金星','黄','#ffd400'],['土','土星','桃','#ff5fb4']];
+const ZOD=[['牡羊座',3,21],['牡牛座',4,20],['双子座',5,21],['蟹座',6,22],['獅子座',7,23],['乙女座',8,23],['天秤座',9,23],['蠍座',10,24],['射手座',11,23],['山羊座',12,22],['水瓶座',1,20],['魚座',2,19]];
+function nowSign(){const d=new Date(),v=(d.getMonth()+1)*100+d.getDate();let k=9;for(let i=0;i<12;i++){const [,m,dd]=ZOD[i],[,m2,d2]=ZOD[(i+1)%12],a=m*100+dd,b=m2*100+d2;if(a<b?v>=a&&v<b:v>=a||v<b){k=i;break}}
+  const e=new Date(2001,ZOD[(k+1)%12][1]-1,ZOD[(k+1)%12][2]-1);return {i:k,name:ZOD[k][0],from:`${ZOD[k][1]}/${ZOD[k][2]}`,to:`${e.getMonth()+1}/${e.getDate()}`}}
 function paintMap(){
-  $('isles').innerHTML=ISLES.map(o=>{const open=isleOpen(o),c=o.id==='polaris'?cleared('polaris'):Math.max(0,cleared(o.id));
-    const sub=!open?o.need:o.id==='polaris'?(c?'クリア済み':'チュートリアル'):`★ ${c} / ${o.total}`;
-    return `<button class="isle${o.wide?' full':''}${open?'':' locked'}" data-id="${o.id}" aria-disabled="${!open}"><svg viewBox="0 0 160 145" aria-hidden="true"><g class="bob" style="animation-delay:${(o.id.length%4)*-.9}s">${isleArt(o.id)}</g></svg><b>${open?o.name:'？？？'}</b><small>${sub}</small></button>`}).join('');
+  const w=WEEK[new Date().getDay()],z=nowSign();
+  const btn=o=>{const open=isleOpen(o),c=o.id==='polaris'?cleared('polaris'):Math.max(0,cleared(o.id));
+    const sub=!open?o.need:o.id==='polaris'?(c?'クリア済み':'チュートリアル'):o.id==='week'?`今日は${w[0]}曜・${w[2]}`:o.id==='zodiac'?`いまは${z.name}`:`★ ${c} / ${o.total}`;
+    return `<button class="isle${o.wide?' full':''}${open?'':' locked'}" data-id="${o.id}" aria-disabled="${!open}"><svg viewBox="0 0 160 145" aria-hidden="true"><g class="bob" style="animation-delay:${(o.id.length%4)*-.9}s">${isleArt(o.id)}</g></svg><b>${open?o.name:'？？？'}</b><small>${sub}</small></button>`};
+  $('isles').innerHTML='<div class="trio">'+ISLES.slice(0,3).map(btn).join('')+'</div>'+ISLES.slice(3).map(btn).join('');
   $('mapMsg').textContent='';
 }
 function openMap(){wake();if(S&&!S.dun&&S.mode==='title')save();paintMap();$('title').hidden=true;$('dmap').hidden=false;$('dmap').scrollTop=0}
 $('dun').onclick=()=>{if(!cleared('polaris')&&!opt.tutDone){startDungeon();return}openMap()};
 $('mapBack').onclick=()=>{$('dmap').hidden=true;$('title').hidden=false};
+let asking=null;
+function openAsk(o){asking=o;$('askGo').textContent='挑戦する';$('ask').hidden=false;$('askGo').focus()}
+$('askNo').onclick=()=>{$('ask').hidden=true;asking=null};
+$('ask').onclick=e=>{if(e.target===$('ask'))$('askNo').onclick()};
+$('askGo').onclick=()=>{$('askT').textContent='このステージは準備中です';$('askP').textContent='もうしばらくお待ちください。';$('askGo').textContent='OK';$('askGo').onclick=()=>{$('askNo').onclick();$('askGo').onclick=goAsk}};
+const goAsk=$('askGo').onclick;
 $('isles').onclick=e=>{const b=e.target.closest('.isle');if(!b)return;const o=ISLES.find(x=>x.id===b.dataset.id);
   if(!isleOpen(o)){$('mapMsg').textContent=o.need;return}
   if(o.id==='polaris'){$('dmap').hidden=true;startDungeon();return}
+  if(o.id==='week'){const w=WEEK[new Date().getDay()];$('askIcon').innerHTML=`<i style="background:radial-gradient(circle at 35% 30%,#fff8,${w[3]} 45%,${w[3]})"></i>`;
+    $('askT').textContent=`今日は${w[2]}のステージです。挑戦しますか？`;$('askP').textContent=`${w[0]}曜日・${w[1]}。3分間で${w[2]}のオーブのかけらを集めよう。`;openAsk(o);return}
+  if(o.id==='zodiac'){const z=nowSign(),k=Object.keys(ITEMS).find(k=>ITEMS[k][4]===z.i);let u='';try{u=badge(k,3).toDataURL()}catch(err){}bk=0;
+    $('askIcon').innerHTML=`<img alt="" src="${u}">`;$('askT').textContent=`いまは${z.name}のステージです。挑戦しますか？`;$('askP').textContent=`${z.from}〜${z.to}の期間だけ遊べます。`;openAsk(o);return}
   $('mapMsg').textContent=`${o.name}のステージマップは準備中です`};
 $('dif0').onclick=()=>startLoop(0);$('dif1').onclick=()=>startLoop(1);
 $('toTitle').onclick=()=>{if(S.dun){S=null;resume();return}if(S.mode==='over')newGame(S.chaos);else S.resumable=1;setMode('title')};
