@@ -327,7 +327,7 @@ function newGame(ch=CX()){
 const padW=()=>72+S.wide*38;
 
 // ---- 進行
-function hud(){const d=S.dun;$('unit').textContent=d?(d.ph==='road'?'北極星まで':'北極星'):CX()?'chaos・深さ':'深さ';$('stage').textContent=d?(d.ph==='road'?Math.max(0,d.goal-S.depth)+'段':d.ph==='boss'?`★ ${d.hits}/${STAR.need}`:'ボーナス'):S.depth+U();$('score').textContent=S.score.toLocaleString();$('lives').textContent=S.lives>5?'♥×'+S.lives:'♥'.repeat(Math.max(0,S.lives))}
+function hud(){const d=S.dun;$('unit').textContent=d?(d.ph==='road'?'北極星まで':'北極星'):CX()?'chaos・深さ':'深さ';$('stage').textContent=d?(d.ph==='road'?Math.max(0,d.goal-S.depth)+'段':d.ph==='boss'?`${d.round+1}周目 / ${ROUNDS}`:'ボーナス'):S.depth+U();$('score').textContent=S.score.toLocaleString();$('lives').textContent=S.lives>5?'♥×'+S.lives:'♥'.repeat(Math.max(0,S.lives))}
 function save(){if(S&&!S.dun)store(SAVE(S.chaos),S)}
 let armed=false;
 function setMode(m){
@@ -438,13 +438,14 @@ for(const id of ['snd']){ // 効果音
   $(id).onclick=e=>{const b=e.target.closest('button');if(b){opt[id]=+b.dataset.v;store('bk-opt',opt);paint();if(id==='snd'&&opt.snd){wake();setTimeout(()=>tone(784,.15,.09,'triangle'),80)}}};paint();
 }
 // ---- ダンジョン：北極星（チュートリアル）
-const STAR={x:W/2,y:104,need:3};
+// ボスの星。3周制：全部の星を1回ずつ灯すと1周。周の区切りでボスが封印（球が1個に戻る）
+const STARS=[{x:W/2,y:104,name:'北極星'}],ROUNDS=3,STAR=STARS[0];
 const inDun=()=>!!(S&&S.dun),ph=()=>S&&S.dun?S.dun.ph:'';
 let guideT=0;
 function guide(t,sec=3.2){$('guide').textContent=t;$('guide').hidden=true;void $('guide').offsetWidth;$('guide').hidden=false;clearTimeout(guideT);guideT=setTimeout(()=>$('guide').hidden=true,sec*1000)}
 function startDungeon(){
   wake();if(S&&!S.dun&&S.mode==='title')save();
-  const run=()=>{S=null;newGame(0);S.dun={ph:'road',goal:15,bt:0,hits:0,cd:0,arrow:null,arrowDone:0,bonusT:0,stun:0};S.resumable=0;setMode('play');guide('ダンジョン：北極星　15段進むとボスが現れます')};
+  const run=()=>{S=null;newGame(0);S.dun={ph:'road',goal:15,bt:0,round:0,on:STARS.map(()=>0),cd:0,arrow:null,arrowDone:0,bonusT:0,stun:0};S.resumable=0;setMode('play');guide('ダンジョン：北極星　15段進むとボスが現れます')};
   if(!opt.tutDone)openTut(run);else run();
 }
 function bossStart(){
@@ -452,7 +453,7 @@ function bossStart(){
   // 北極星までの道を開ける（真ん中の5列）
   for(const b of S.blocks.filter(b=>b.c>=6&&b.c<=10)){grid[b.r*COLS+b.c]=undefined;S.blocks.splice(S.blocks.indexOf(b),1);parts.push({x:bx(b)+bw/2,y:by(b)+bh/2,vx:rnd(80)-40,vy:-rnd(60),a:rnd(6),s:3,t:1,c:'#fff6d6'})}
   rings.push({x:STAR.x,y:STAR.y,t:1,z:2,c:'#fff6d6'});shake=.6;tone(330,.6,.12,'triangle',990);
-  guide('北極星が現れた！　真ん中の道を通して、星に3回当てよう',4);
+  guide('北極星が現れた！　真ん中の道を通して、星に当てよう',4);
 }
 function bossWin(){
   const d=S.dun;d.ph='bonus';d.bonusT=15;S.lines=[];
@@ -476,11 +477,23 @@ function bossUpdate(dt){
 }
 // 球が北極星に当たったら跳ね返して、光らせる
 function hitStar(b){
-  if(!S.dun||S.dun.ph!=='boss')return;
-  const dx=b.x-STAR.x,dy=b.y-STAR.y,dd=Math.hypot(dx,dy),q=rad()+10;if(dd>=q||dd===0)return;
-  const nx=dx/dd,ny=dy/dd,dot=b.dx*nx+b.dy*ny;if(dot<0){b.dx-=2*dot*nx;b.dy-=2*dot*ny}b.x=STAR.x+nx*q;b.y=STAR.y+ny*q;
-  const d=S.dun;if(d.cd>0)return;d.cd=.3;d.hits++;rings.push({x:STAR.x,y:STAR.y,t:1,z:.8,c:'#fff6d6'});tone(660+d.hits*220,.25,.1,'triangle');S.score+=300;
-  if(d.hits>=STAR.need)bossWin();else if(d.hits===1)guide('あと2回！');
+  const d=S.dun;if(!d||d.ph!=='boss')return;
+  STARS.forEach((st,i)=>{
+    const dx=b.x-st.x,dy=b.y-st.y,dd=Math.hypot(dx,dy),q=rad()+10;if(dd>=q||dd===0)return;
+    const nx=dx/dd,ny=dy/dd,dot=b.dx*nx+b.dy*ny;if(dot<0){b.dx-=2*dot*nx;b.dy-=2*dot*ny}b.x=st.x+nx*q;b.y=st.y+ny*q;
+    if(d.on[i]||d.cd>0)return; // この周でもう灯した星は跳ね返るだけ
+    d.cd=.15;d.on[i]=1;rings.push({x:st.x,y:st.y,t:1,z:.8,c:'#fff6d6'});tone(660+d.round*220,.25,.1,'triangle');S.score+=300;
+    if(d.on.every(Boolean)){d.round++;
+      if(d.round>=ROUNDS)bossWin();else seal();}
+  });
+}
+// 封印：周の区切りで球が白い1個に戻る（アイテムやフィーバーの効果はそのまま）
+function seal(){
+  const d=S.dun;d.on=STARS.map(()=>0);
+  const keep=S.balls.find(b=>!b.g)||S.balls[0];if(keep){keep.g=0;for(const o of S.balls)if(o!==keep)parts.push({x:o.x,y:o.y,vx:rnd(60)-30,vy:-rnd(60),a:0,s:4,t:.8,c:'#c9b6ec'});S.balls=[keep]}
+  for(const st of STARS)rings.push({x:st.x,y:st.y,t:1,z:2.2,c:'#b48cff'});shake=.5;tone(196,.5,.12,'sawtooth',98);
+  pops.push({x:W/2,y:H*.6,t:1.5,s:`${d.round}周目クリア！`,z:24});
+  guide(`ボスの封印！　球が1つに戻った（あと${ROUNDS-d.round}周）`,2.6);
 }
 function record(){if(S.dun)return;const b=bests[BK(S.chaos)];b.depth=Math.max(b.depth,S.depth);b.score=Math.max(b.score,S.score);store('bk-best4',bests)}
 // モード切替：今の続きを保存し、もう片方の続きを読み込む
@@ -679,11 +692,12 @@ function draw(dt){
   g.fillStyle=hotNow?'#4a3209':'#1d0f3b';for(let y=0;y<H;y+=20)for(let x=0;x<W;x+=20)g.fillRect(x+1,y+1,18,18);
   if(shake>0){shake=Math.max(0,shake-dt*4);if(!calm)g.translate((rnd(6)-3)*shake,(rnd(6)-3)*shake)}
   if(S.dun&&(S.dun.ph==='boss'||S.dun.ph==='bonus')){
-    const d=S.dun,lit=d.ph==='bonus',p=lit?1:d.hits/STAR.need,tw=.85+.15*Math.sin(performance.now()/300);
-    g.globalAlpha=(.12+.25*p)*tw;g.fillStyle='#fff6d6';g.beginPath();g.arc(STAR.x,STAR.y,26+14*p,0,7);g.fill();g.globalAlpha=1;
-    g.fillStyle=lit?'#ffd23f':p>0?'#fff6d6':'#9a8cc4';g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?4.2:10;g.lineTo(STAR.x+Math.cos(a)*rr,STAR.y+Math.sin(a)*rr)}g.closePath();g.fill();
-    if(!lit)for(let i=0;i<STAR.need;i++){g.fillStyle=i<d.hits?'#ffd23f':'#4a3a6e';g.beginPath();g.arc(STAR.x-12+i*12,STAR.y+22,3,0,7);g.fill()}
-    txt('北極星',STAR.x,STAR.y-22,12,lit?'#ffd23f':'#c9b6ec');
+    const d=S.dun,done=d.ph==='bonus',tw=.85+.15*Math.sin(performance.now()/300),TIER=['#9a8cc4','#fff6d6','#ffe680','#ffd23f'];
+    STARS.forEach((st,i)=>{const lv=done?ROUNDS:d.round+(d.on[i]?1:0),p=lv/ROUNDS;
+      g.globalAlpha=(.1+.3*p)*tw;g.fillStyle=TIER[lv];g.beginPath();g.arc(st.x,st.y,24+16*p,0,7);g.fill();g.globalAlpha=1;
+      g.fillStyle=TIER[lv];g.beginPath();for(let j=0;j<10;j++){const a=-Math.PI/2+j*Math.PI/5,rr=j%2?4.2:10;g.lineTo(st.x+Math.cos(a)*rr,st.y+Math.sin(a)*rr)}g.closePath();g.fill();
+      if(!done)for(let j=0;j<ROUNDS;j++){g.fillStyle=j<lv?'#ffd23f':'#4a3a6e';g.beginPath();g.arc(st.x-12+j*12,st.y+22,3,0,7);g.fill()}
+      txt(st.name,st.x,st.y-22,12,done?'#ffd23f':'#c9b6ec')});
   }
   for(const b of S.blocks){drawBlock(b,k);if(b.lit>0)b.lit=Math.max(0,b.lit-dt*7)}
   box(0,0,W,22,0,hotNow?'#3a2706':'#170b30');box(8,8,W-16,8,4,'rgba(0,0,0,.35)');{const full=Math.min(1,hotNow?S.fever/5:S.gauge/FULL);if(full>.01)box(8,8,Math.max(8,(W-16)*full),8,4,hotNow?'#ffd23f':'#c77dff')}
