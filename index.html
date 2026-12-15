@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zodiac Break</title>
-<meta name="claude:search" content="Zodiac Break。遊び方スライドつきの、スマホ縦画面で片手で遊ぶ、紫の盤面と12星座がモチーフのブロック崩し。親指でバーを動かして球を打ち返し、小さな光るタイル風ブロックの大群を爆弾やフィーバーでまとめて割る。タイトル画面からループモードを選んで、迫ってくる壁に耐えながらハイスコアを狙う。バーが伸びる、球が増える、貫通などのアイテムあり。Breakout, Arkanoid, brick breaker.">
+<meta name="claude:search" content="Zodiac Break。遊び方スライドつきの、スマホ縦画面で片手で遊ぶ、紫の盤面と12星座がモチーフのブロック崩し。親指でバーを動かして球を打ち返し、小さな光るタイル風ブロックの大群を爆弾やフィーバーでまとめて割る。タイトル画面からループモード（normalかchaos）を選んで、迫ってくる壁に耐えながらハイスコアを狙う。バーが伸びる、球が増える、貫通などのアイテムあり。Breakout, Arkanoid, brick breaker.">
 <meta name="theme-color" content="#170b30">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -42,9 +42,9 @@ h1{margin:0;font-size:24px;line-height:1.2;font-weight:900}
 .seg [aria-pressed=true]{background:#2a1650;color:#f6efff}
 label.row{cursor:pointer}
 #line{width:24px;height:24px;margin:10px;accent-color:#8b4dff;color-scheme:light;flex:none}
-#title,#settings{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow:auto;touch-action:pan-y;padding:max(24px,env(safe-area-inset-top)) 18px 24px}
+#title,#settings,#dif{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow:auto;touch-action:pan-y;padding:max(24px,env(safe-area-inset-top)) 18px 24px}
 #title{background:rgba(23,11,48,.84);justify-content:center;gap:10px}
-#title[hidden],#settings[hidden]{display:none}
+#title[hidden],#settings[hidden],#dif[hidden]{display:none}
 .logo{text-align:center;margin-bottom:14px}
 .logo b{display:block;font-size:clamp(30px,9vw,40px);line-height:1.1;font-weight:900;letter-spacing:.02em;color:#fff;text-shadow:0 3px 0 #5a24c2}
 .logo img{display:block;width:96px;height:96px;margin:0 auto 14px;border-radius:22px;box-shadow:0 6px 0 #0b0418}
@@ -70,6 +70,13 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
 @keyframes up{from{transform:translateY(20px);opacity:0}}
 @media (prefers-reduced-motion:reduce){#upd{animation:none}}
 .ver{margin:2px 0 0;font-size:12px;color:#7d6aa3}
+.menu small{white-space:nowrap}
+#dif{background:rgba(23,11,48,.9);justify-content:center;gap:10px}
+#dif .menu{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:10px 18px;min-height:76px}
+.menu.chaos{background:#c2185b;box-shadow:0 4px 0 #6d0b33}
+.menu.chaos small{color:#ffd6e7}
+.dnote{margin:-2px 0 12px;font-size:13px;color:var(--sub);width:100%;max-width:340px}
+#dif .back{margin-top:6px}
 .pair{display:flex;gap:10px;width:100%;max-width:340px}
 .pair .menu{flex:1;justify-content:center;padding:0 10px}
 #tut{position:absolute;inset:0;background:#12082a;color:#f6efff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);touch-action:pan-x}
@@ -146,12 +153,19 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
  <section id="settings" hidden><div class="in">
   <div class="head"><h1>設定</h1><button class="back" id="back">もどる</button></div>
   <label class="row" for="line">リセットライン<input type="checkbox" id="line"></label>
-  <div class="row">球と壁の速さ<div class="seg" id="spd"><button data-v="0.8">ゆっくり</button><button data-v="1">ふつう</button><button data-v="1.25">はやい</button></div></div>
   <div class="row">効果音<div class="seg" id="snd"><button data-v="0">オフ</button><button data-v="1">オン</button></div></div>
   <button class="wide" id="openIcons"><img id="curIcon" alt="" src="icons/ball-192.png">ホーム画面のアイコンを変更</button>
   <h2>アイテム一覧</h2>
   <div id="items"></div>
  </div></section>
+ <section id="dif" hidden>
+  <div class="logo"><b>ループモード</b></div>
+  <button class="menu main" id="dif0">normal<small></small></button>
+  <p class="dnote">迫ってくる壁に、どこまで耐えられるか。</p>
+  <button class="menu chaos" id="dif1">chaos<small></small></button>
+  <p class="dnote">球も壁も速い。爆弾とアイテムが2倍。ライフは2つ。</p>
+  <button class="back" id="difBack">もどる</button>
+ </section>
  <section id="tut" hidden aria-label="遊び方">
   <div class="tbar"><b>遊び方</b><span id="dots"></span><button id="skip">スキップ</button></div>
   <div class="slides" id="slides">
@@ -227,7 +241,9 @@ $('items').innerHTML=Object.keys(ITEMS).sort((a,b)=>ITEMS[a][4]-ITEMS[b][4]).map
 const rnd=n=>Math.random()*n,ri=n=>Math.floor(rnd(n)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const opt=Object.assign({spd:1,snd:0,mode:'A',line:1},load('bk-opt')),bests=Object.assign({A:{depth:0,score:0},B:{depth:0,score:0}},load('bk-best4'));
+const opt=Object.assign({spd:1,snd:0,mode:'A',line:1},load('bk-opt')),bests=Object.assign({A:{depth:0,score:0},B:{depth:0,score:0},X:{depth:0,score:0}},load('bk-best4'));
+// chaos：球1.2倍、壁1.5倍、爆弾とアイテム2倍、ライフ2
+const CX=()=>!!(S&&S.chaos),BK=c=>c?'X':'A',SAVE=c=>'bk-save4A'+(c?'X':'');
 opt.mode='A';
 const A=()=>opt.mode==='A',U=()=>A()?'段':'m',LINE=30;
 let S,parts=[],pops=[],shake=0,lastPat=-1,touch=null,keys={},flash=0,grid=[],queue=[],rings=[],bolts=[],freeze=0;
@@ -267,13 +283,13 @@ function makeStage(n,rows){
       const k=(cs+[Math.floor(r/z),Math.floor((c+1)/z),Math.floor((r+c)/3),Math.floor(Math.hypot(MID-c,(r-mid)*.7)/z),Math.floor(noise[cell(c,r,3,3)]*NC)][cm])%NC,q=Math.random();
       let hp=1,t='n';
       if(n>=3&&q<Math.min(.02+n*.01,.25))hp=n>=10&&q<.06?3:2;
-      else if(q>.985)t='b';
+      else if(q>(CX()?.97:.985))t='b';
       else if(n>=5&&q>.955&&c<MID-1&&r<rows-1&&!out.some(o=>o.t==='s'&&Math.abs(o.r-r)<3&&Math.abs(o.c-c)<3))t='s';
       out.push({c,r,hp,t,k});if(c<MID)out.push({c:COLS-1-c,r,hp,t,k});
     }
   }while(out.length<rows*6);
   // 爆弾の鉱脈：横・縦・斜めにつながった爆弾の列や塊を埋める（左右対称）
-  const pos=new Map(out.map(o=>[o.c+','+o.r,o])),veins=1+(rows>11&&Math.random()<.5?1:0);
+  const pos=new Map(out.map(o=>[o.c+','+o.r,o])),veins=(1+(rows>11&&Math.random()<.5?1:0))*(CX()?2:1);
   for(let v=0;v<veins;v++){
     let c=ri(MID+1),r=ri(rows);const d=[[1,0],[0,1],[1,1],[1,-1]][ri(4)],len=3+ri(3);
     for(let i=0;i<len;i++,c+=d[0],r+=d[1])for(const cc of [c,COLS-1-c]){const o=pos.get(cc+','+r);if(o)Object.assign(o,{t:'b',hp:1})}
@@ -282,7 +298,7 @@ function makeStage(n,rows){
   return out;
 }
 const at=(c,r)=>grid[r*COLS+c];
-function index(){grid=[];for(const b of S.blocks)grid[b.r*COLS+b.c]=b;queue=[]}
+function index(){grid=[];for(const b of S.blocks)grid[b.r*COLS+b.c]=b}
 const level=()=>1+Math.floor(S.depth/40);
 function nextRow(){
   if(!S.feed.length){
@@ -300,41 +316,49 @@ function shift(){
   S.depth++;index();
 }
 function serve(){Object.assign(S,{balls:[{x:S.px,y:PY-R,dx:.35,dy:-.94,idle:0}],stuck:true,wide:0,wideT:0,pierceT:0,slowT:0,fever:0,gunT:0,boomN:0,magT:0,stopT:0,shots:[],combo:0,items:[]})}
-function newGame(){
-  S=Object.assign(S||{},{v:4,depth:0,off:0,lines:[],feed:[],blocks:[],gauge:0,score:0,lives:3,px:W/2,wall:0,heat:0,dry:0});
+function newGame(ch=CX()){
+  queue=[];S=Object.assign(S||{},{v:4,chaos:ch?1:0,depth:0,off:0,lines:[],feed:[],blocks:[],gauge:0,score:0,lives:ch?2:3,px:W/2,wall:0,heat:0,dry:0});
   for(let i=0;i<15;i++)shift();
   S.depth=0;S.lines=[];serve();
 }
 const padW=()=>72+S.wide*38;
 
 // ---- 進行
-function hud(){$('unit').textContent=A()?'深さ':'到達';$('stage').textContent=S.depth+U();$('score').textContent=S.score.toLocaleString();$('lives').textContent=S.lives>5?'♥×'+S.lives:'♥'.repeat(Math.max(0,S.lives))}
-function save(){if(S)store('bk-save4'+opt.mode,S)}
+function hud(){$('unit').textContent=CX()?'chaos・深さ':'深さ';$('stage').textContent=S.depth+U();$('score').textContent=S.score.toLocaleString();$('lives').textContent=S.lives>5?'♥×'+S.lives:'♥'.repeat(Math.max(0,S.lives))}
+function save(){if(S)store(SAVE(S.chaos),S)}
 let armed=false;
 function setMode(m){
   S.mode=m;armed=false;hud();
-  const best=bests[opt.mode];
-  const t={pause:['一時停止中',`ループモード・${S.depth}${U()}地点。閉じても続きから遊べます。`,'つづける','最初からやり直す'],
+  const best=bests[BK(S.chaos)];
+  const t={pause:['一時停止中',`ループモード（${S.chaos?'chaos':'normal'}）・${S.depth}${U()}地点。閉じても続きから遊べます。`,'つづける','最初からやり直す'],
     over:['ゲームオーバー',`${S.depth}${U()}・スコア ${S.score.toLocaleString()}（最高 ${best.depth}${U()}・${best.score.toLocaleString()}）`,'もう一度','']}[m];
   $('panel').hidden=!t;$('title').hidden=m!=='title';$('settings').hidden=true;$('pause').style.visibility=m==='play'||m==='wait'?'visible':'hidden';
   if(m!=='play'&&m!=='wait'){touch=null;keys={};toastQ=[];clearTimeout(toastT);toastT=0;$('toast').hidden=true}
   if(t){$('ttl').textContent=t[0];$('msg').textContent=t[1];$('go').textContent=t[2];$('alt').textContent=t[3];$('alt').style.display=t[3]?'':'none'}
-  if(m==='title'){$('rec').textContent=best.depth?`最高記録 ${best.depth}段・${best.score.toLocaleString()}`:'';$('loopSub').textContent=S.resumable?`つづきから ${S.depth}段`:'ハイスコアを狙う'}
+  if(m==='title'){const a=bests.A,x=bests.X;$('rec').textContent=[a.depth?`normal ${a.depth}段`:'',x.depth?`chaos ${x.depth}段`:''].filter(Boolean).join('　')||'';$('loopSub').textContent=canResume(0)||canResume(1)?'つづきから':'normal / chaos'}
+  $('dif').hidden=true;
   save();
 }
 $('go').onclick=()=>{
   wake();
-  if(S.mode==='over')newGame();
+  if(S.mode==='over')newGame(S.chaos);
   setMode(S.stuck?'play':'wait');
 };
-$('loop').onclick=()=>{wake();const run=()=>{if(!S.resumable)newGame();S.resumable=0;setMode(S.stuck?'play':'wait')};if(!opt.tutDone&&!S.resumable)openTut(run);else run()};
-$('toTitle').onclick=()=>{if(S.mode==='over')newGame();else S.resumable=1;setMode('title')};
+// ループモード：normal と chaos を選ぶ（記録と続きは別々）
+function paintDif(){for(const c of [0,1]){const b=bests[BK(c)],s=canResume(c);$('dif'+c).querySelector('small').textContent=(s?`つづきから ${s.depth}段　`:'')+(b.depth?`最高 ${b.depth}段・${b.score.toLocaleString()}`:'記録なし')}}
+$('loop').onclick=()=>{paintDif();$('title').hidden=true;$('dif').hidden=false};
+$('difBack').onclick=()=>{$('dif').hidden=true;$('title').hidden=false};
+function startLoop(c){wake();if(S&&S.mode==='title')save();const s=canResume(c);
+  const run=()=>{if(s){S=s;queue=[];index()}else newGame(c);S.resumable=0;$('dif').hidden=true;setMode(S.stuck?'play':'wait')};
+  if(!opt.tutDone&&!s){$('dif').hidden=true;openTut(run)}else run()}
+$('dif0').onclick=()=>startLoop(0);$('dif1').onclick=()=>startLoop(1);
+$('toTitle').onclick=()=>{if(S.mode==='over')newGame(S.chaos);else S.resumable=1;setMode('title')};
 let setFrom='title';
 function openSet(){setFrom=S.mode;$('title').hidden=true;$('panel').hidden=true;$('settings').hidden=false;$('settings').scrollTop=0}
 $('openSet').onclick=openSet;$('toSet').onclick=openSet;
 $('back').onclick=()=>setMode(setFrom);
 for(const b of document.querySelectorAll('.menu[aria-disabled=true]'))b.onclick=e=>e.preventDefault();
-const busy=()=>!$('panel').hidden||!$('title').hidden||!$('settings').hidden||!$('icons').hidden||!$('howto').hidden||!$('tut').hidden;
+const busy=()=>!$('dif').hidden||!$('panel').hidden||!$('title').hidden||!$('settings').hidden||!$('icons').hidden||!$('howto').hidden||!$('tut').hidden;
 // ---- 遊び方スライド
 {
   const B=['#ff3b3b','#2f7bff','#ffd400','#22c55e','#c38bff','#ff5fb4','#ff8a1f'];
@@ -393,20 +417,21 @@ $('okHow').onclick=()=>{$('howto').hidden=true;$('settings').hidden=false};
  if(q){try{if(load('bk-took')!==q){const v=JSON.parse(decodeURIComponent(escape(atob(q))));
    if(v.o&&typeof v.o==='object')for(const k of ['spd','snd','line'])if(typeof v.o[k]==='number')opt[k]=v.o[k];
    if(v.o&&Array.isArray(v.o.owned))opt.owned=[...new Set([...(opt.owned||[]),...v.o.owned.filter(x=>ICONS.some(i=>i[0]===x))])];
-   if(v.b&&v.b.A){for(const k of ['depth','score'])bests.A[k]=Math.max(bests.A[k]||0,+v.b.A[k]||0)}
+   if(v.b)for(const m of ['A','X'])if(v.b[m])for(const k of ['depth','score'])bests[m][k]=Math.max(bests[m][k]||0,+v.b[m][k]||0);
    store('bk-opt',opt);store('bk-best4',bests);store('bk-took',q)}}catch(e){}}}
 $('alt').onclick=()=>{
   if(S.mode==='pause'&&!armed){armed=true;$('alt').textContent='もう一度押すと、今の進み具合が消えます';return}
-  newGame();S.resumable=0;setMode('play');
+  newGame(S.chaos);S.resumable=0;setMode('play');
 };
 $('pause').onclick=()=>{if(S.mode==='play'||S.mode==='wait')setMode('pause')};
-for(const id of ['spd','snd']){ // 速さと効果音
+for(const id of ['snd']){ // 効果音
   const paint=()=>{for(const b of $(id).children)b.setAttribute('aria-pressed',+b.dataset.v===opt[id])};
   $(id).onclick=e=>{const b=e.target.closest('button');if(b){opt[id]=+b.dataset.v;store('bk-opt',opt);paint();if(id==='snd'&&opt.snd){wake();setTimeout(()=>tone(784,.15,.09,'triangle'),80)}}};paint();
 }
-function record(){const b=bests[opt.mode];b.depth=Math.max(b.depth,S.depth);b.score=Math.max(b.score,S.score);store('bk-best4',bests)}
+function record(){const b=bests[BK(S.chaos)];b.depth=Math.max(b.depth,S.depth);b.score=Math.max(b.score,S.score);store('bk-best4',bests)}
 // モード切替：今の続きを保存し、もう片方の続きを読み込む
-function resume(){const s=load('bk-save4'+opt.mode);if(s&&s.v===4&&s.blocks&&s.balls&&s.mode!=='over'&&(s.mode!=='title'||s.resumable)){S=s;index();S.resumable=1}else{S=null;newGame();S.resumable=0}setMode('title')}
+function canResume(c){const s=load(SAVE(c));return s&&s.v===4&&s.blocks&&s.balls&&s.mode!=='over'&&(s.mode!=='title'||s.resumable)?s:null}
+function resume(){const s=canResume(0)||canResume(1);if(s){S=s;queue=[];index();S.resumable=1}else{S=null;newGame(0);S.resumable=0}setMode('title')}
 {$('line').checked=!!opt.line;$('line').onchange=()=>{opt.line=$('line').checked?1:0;store('bk-opt',opt)}}
 
 // ---- 操作：指の移動量ぶんだけバーが動く
@@ -458,7 +483,7 @@ function damage(b,pow){
   for(let n=0;n<5&&parts.length<320;n++)parts.push({x:x+rnd(16)-8,y:y+rnd(8)-4,vx:rnd(260)-130,vy:60-rnd(240),a:rnd(6),s:2.5+rnd(4),t:1,c:b.t==='b'?(Math.random()<.5?'#fff':'#222'):b.t==='B'?(Math.random()<.5?'#fff':'#111'):COL[b.k]});
   if(S.fever<=0&&++S.gauge>=FULL){S.gauge=0;S.fever=5;freeze=calm?0:.12;shake=1;pops.push({x:W/2,y:H*.62,t:1.5,s:'フィーバー！',z:38});tone(262,.5,.12,'sawtooth',1047)}
   S.dry++;
-  if((Math.random()<.028||S.dry>=45)&&S.items.length<4){
+  if((Math.random()<(CX()?.056:.028)||S.dry>=(CX()?22:45))&&S.items.length<(CX()?6:4)){
     S.dry=0;const ks=Object.keys(ITEMS).filter(k=>A()||k!=='T');let q=rnd(ks.reduce((a,k)=>a+ITEMS[k][3],0));const k=ks.find(k=>(q-=ITEMS[k][3])<0)||'W';S.items.push({x:clamp(x,16,W-16),y,k,ph:rnd(6)});
   }
   if(b.t==='b'||b.t==='B'){
@@ -527,12 +552,14 @@ function update(dt){
   if(S.stuck){S.balls[0].x=S.px;S.balls[0].y=PY-R;return}
   for(const t of ['wideT','pierceT','fever','gunT','magT','stopT'])S[t]=Math.max(0,(S[t]||0)-dt);
   if(!S.wideT)S.wide=0;
-  const v=Math.min(285+level()*6,375)*opt.spd*(1+S.heat)*dt,n=Math.ceil(v/4);
+  const v=Math.min(285+level()*6,375)*(CX()?1.2:1)*(1+S.heat)*dt,n=Math.ceil(v/4);
   for(const b of S.balls){
     b.idle+=dt;if(b.idle>7){const a=rnd(.8)-.4,x=b.dx;b.dx=x*Math.cos(a)-b.dy*Math.sin(a);b.dy=x*Math.sin(a)+b.dy*Math.cos(a);b.idle=4}
     unit(b);for(let i=0;i<n;i++)moveBall(b,v/n);
   }
   S.balls=S.balls.filter(b=>b.y<H+R);
+  // 白い球（本体）は1個だけ。落ちたら黄緑の球からランダムで1個が白になる
+  if(S.balls.length&&!S.balls.some(b=>!b.g)){const b=S.balls[ri(S.balls.length)];b.g=0;rings.push({x:b.x,y:b.y,t:1,z:.35})}
   // 「砲」：バーの両端からレーザー
   if(S.gunT>0&&(S.gunCd=(S.gunCd||0)-dt)<=0){S.gunCd=.16;const w=padW()/2-5;S.shots=(S.shots||[]).concat([{x:S.px-w,y:PY-4},{x:S.px+w,y:PY-4}])}
   if(S.shots&&S.shots.length){for(const o of S.shots){o.y-=620*dt;const c=Math.floor((o.x-OX)/BW),r=Math.floor((o.y-top())/BH),b=c>=0&&c<COLS&&r>=0?at(c,r):null;if(b){o.y=-99;if(b.t==='s')b.lit=1;else damage(b,1)}}S.shots=S.shots.filter(o=>o.y>0)}
@@ -542,7 +569,7 @@ function update(dt){
   if(A()&&S.guard<=0&&!(S.stopT>0)){
     // 壁が降りる。下がスカスカなら早送り
     let low=0;for(const b of S.blocks)if(b.t!=='s')low=Math.max(low,b.r);
-    S.off+=Math.min(2.5+S.depth*.03,12)*opt.spd*(top()+(low+1)*BH<OY+80?3:1)*dt;
+    S.off+=Math.min(2.5+S.depth*.03,12)*(CX()?1.5:1)*(top()+(low+1)*BH<OY+80?3:1)*dt;
   }else if(!A()){
     // 掘り進んだぶんだけ画面が上へ進む（はぐれた3個までは無視）
     const bot=S.blocks.filter(b=>b.t!=='s').map(b=>b.r).sort((a,b)=>b-a),edge=bot.length>3?bot[3]:bot.length?bot[bot.length-1]:-9;
@@ -554,7 +581,7 @@ function update(dt){
   // リセットライン：届いたらハート＋1、球は1個に、フィーバーとアイテム効果は終わり
   if(A()&&opt.line&&S.lines.some(r=>top()+r*BH>=DL)){
     S.lines=S.lines.filter(r=>top()+r*BH<DL);S.lives++;
-    const keep=S.balls.reduce((a,b)=>b.y>a.y?b:a,S.balls[0]);if(keep)S.balls=[keep];
+    const keep=S.balls.find(b=>!b.g)||S.balls[0];if(keep){keep.g=0;S.balls=[keep]}
     Object.assign(S,{fever:0,wide:0,wideT:0,pierceT:0,slowT:0,wall:0,gunT:0,boomN:0,magT:0,stopT:0,shots:[]});
     rings.push({x:W/2,y:DL,t:1});pops.push({x:W/2,y:H*.6,t:1.5,s:'ライン突破！ ♥+1',z:26});tone(523,.35,.1,'triangle',1047);
   }
@@ -617,6 +644,7 @@ function draw(dt){
   for(const b of S.balls){
     if(!S.stuck){g.fillStyle=S.fever>0?'rgba(255,210,63,.5)':S.pierceT>0?'rgba(255,138,31,.5)':b.g?'rgba(155,226,45,.35)':'rgba(246,239,255,.22)';for(let i=1;i<4;i++){g.beginPath();g.arc(b.x-b.dx*i*6,b.y-b.dy*i*6,rad()-i,0,7);g.fill()}}
     g.fillStyle=S.fever>0?'#ffd23f':S.pierceT>0?'#ff8a1f':b.g?'#9be22d':'#fff';g.beginPath();g.arc(b.x,b.y,rad(),0,7);g.fill();
+    if(!b.g&&(S.fever>0||S.pierceT>0)){g.strokeStyle='#fff';g.lineWidth=2.4;g.beginPath();g.arc(b.x,b.y,rad()+1.6,0,7);g.stroke()}
   }
   if(S.slowT>0){g.globalAlpha=.16;box(0,0,W,H,0,'#5fd4f5');g.globalAlpha=1}
   if(S.stopT>0&&A()){g.globalAlpha=.5+.3*Math.sin(now*8);box(0,DL-2,W,4,2,'#2f6bff');g.globalAlpha=1}
@@ -639,11 +667,11 @@ function frame(t){
   draw(dt);hint();requestAnimationFrame(frame);
 }
 function start(d){
-  if(d&&d.v===4&&d.blocks&&d.balls&&d.mode!=='over'&&d.mode!=='title'){S=d;index();S.resumable=1;setMode('pause')}else resume();
+  if(d&&d.v===4&&d.blocks&&d.balls&&d.mode!=='over'&&d.mode!=='title'){S=d;queue=[];index();S.resumable=1;setMode('pause')}else resume();
   size();const ro=new ResizeObserver(size);ro.observe(app);requestAnimationFrame(t=>{last=t;frame(t)});
 }
 // ---- オフライン用の仕組みと、更新のお知らせ（タイトル画面でだけ出す）
-const VER='1.2';$('ver').textContent='ver '+VER;
+const VER='1.3';$('ver').textContent='ver '+VER;
 let waiting=null,reloading=false;
 const showUpd=()=>{$('upd').hidden=!(waiting&&!$('title').hidden)};
 new MutationObserver(showUpd).observe($('title'),{attributes:true,attributeFilter:['hidden']});
