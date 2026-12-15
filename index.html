@@ -42,6 +42,27 @@ h1{margin:0;font-size:24px;line-height:1.2;font-weight:900}
 .seg [aria-pressed=true]{background:#2a1650;color:#f6efff}
 label.row{cursor:pointer}
 #line{width:24px;height:24px;margin:10px;accent-color:#8b4dff;color-scheme:light;flex:none}
+#dmap{position:absolute;inset:0;overflow:auto;touch-action:pan-y;background:radial-gradient(ellipse at 50% 0%,#24164e,#140a2e 60%);padding:max(14px,env(safe-area-inset-top)) 14px 28px}
+#dmap[hidden]{display:none}
+.mhead{display:flex;align-items:center;justify-content:space-between;max-width:480px;margin:0 auto}
+.mhead b{font-size:19px}
+.mhead .back{color:#24123f}
+.mhead span{width:72px}
+.isles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;max-width:480px;margin:8px auto 0}
+.isle{background:none;border:0;padding:4px 0 8px;color:#f6efff;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit}
+.isle.full{grid-column:1/-1}
+.isle svg{width:100%;max-width:200px;aspect-ratio:160/130;display:block;overflow:visible}
+.isle.full svg{max-width:150px}
+.isle b{font-size:16px;font-weight:900}
+.isle small{font-size:12px;color:#ffd23f;font-weight:800}
+.isle.locked svg{filter:grayscale(1) brightness(.45)}
+.isle.locked b{color:#7d6aa3}
+.isle.locked small{color:#7d6aa3;font-weight:700}
+.isle:not(.locked):active svg{transform:scale(.96)}
+.isle svg{transition:transform .12s}
+.isle .bob{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.mmsg{text-align:center;min-height:22px;color:#ffd6e7;font-size:14px;font-weight:800;margin:8px 0 0}
 #title,#settings,#dif{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow:auto;touch-action:pan-y;padding:max(24px,env(safe-area-inset-top)) 18px 24px}
 #title{background:rgba(23,11,48,.84);justify-content:center;gap:10px}
 #title[hidden],#settings[hidden],#dif[hidden]{display:none}
@@ -160,6 +181,11 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
   <h2>アイテム一覧</h2>
   <div id="items"></div>
  </div></section>
+ <section id="dmap" hidden aria-label="ダンジョン">
+  <div class="mhead"><button class="back" id="mapBack">もどる</button><b>ダンジョン</b><span></span></div>
+  <div class="isles" id="isles"></div>
+  <p class="mmsg" id="mapMsg" aria-live="polite"></p>
+ </section>
  <section id="dif" hidden>
   <div class="logo"><b>ループモード</b></div>
   <button class="menu main" id="dif0">normal<small></small></button>
@@ -334,19 +360,19 @@ function setMode(m){
   S.mode=m;armed=false;hud();
   const best=bests[BK(S.chaos)];
   const t={pause:['一時停止中',S.dun?'ダンジョン：北極星（チュートリアル）':`ループモード（${S.chaos?'chaos':'normal'}）・${S.depth}${U()}地点。閉じても続きから遊べます。`,'つづける','最初からやり直す'],
-    clear:['北極星が灯りました！','さあ、ほかの星座も灯しに行きましょう！','タイトルへ',''],
+    clear:['北極星が灯りました！','さあ、ほかの星座も灯しに行きましょう！','ダンジョンへ',''],
     over:S.dun?['ゲームオーバー','北極星のダンジョンに、もう一度挑戦しよう。','もう一度','']:['ゲームオーバー',`${S.depth}${U()}・スコア ${S.score.toLocaleString()}（最高 ${best.depth}${U()}・${best.score.toLocaleString()}）`,'もう一度','']}[m];
   $('panel').hidden=!t;$('title').hidden=m!=='title';$('settings').hidden=true;$('pause').style.visibility=m==='play'||m==='wait'?'visible':'hidden';
   if(m!=='play'&&m!=='wait'){touch=null;keys={};toastQ=[];clearTimeout(toastT);toastT=0;$('toast').hidden=true;clearTimeout(guideT);$('guide').hidden=true}
   document.querySelector('#panel .btns').style.display=m==='clear'?'none':'';
   if(t){$('ttl').textContent=t[0];$('msg').textContent=t[1];$('go').textContent=t[2];$('alt').textContent=t[3];$('alt').style.display=t[3]?'':'none'}
   if(m==='title'){const a=bests.A,x=bests.X;$('rec').textContent=[a.depth?`normal ${a.depth}段`:'',x.depth?`chaos ${x.depth}段`:''].filter(Boolean).join('　')||'';$('loopSub').textContent=canResume(0)||canResume(1)?'つづきから':'normal / chaos';$('dunSub').textContent=(opt.dunClear||[]).includes('polaris')?'北極星 クリア済み':'チュートリアル'}
-  $('dif').hidden=true;
+  $('dif').hidden=true;$('dmap').hidden=true;
   save();
 }
 $('go').onclick=()=>{
   wake();
-  if(S.dun&&S.mode==='clear'){S=null;resume();return}
+  if(S.dun&&S.mode==='clear'){S=null;resume();openMap();return}
   if(S.dun&&S.mode==='over'){startDungeon();return}
   if(S.mode==='over')newGame(S.chaos);
   setMode(S.stuck?'play':'wait');
@@ -358,7 +384,40 @@ $('difBack').onclick=()=>{$('dif').hidden=true;$('title').hidden=false};
 function startLoop(c){wake();if(S&&S.mode==='title')save();const s=canResume(c);
   const run=()=>{if(s){S=s;queue=[];index()}else newGame(c);S.resumable=0;$('dif').hidden=true;setMode(S.stuck?'play':'wait')};
   if(!opt.tutDone&&!s){$('dif').hidden=true;openTut(run)}else run()}
-$('dun').onclick=startDungeon;
+// ---- ダンジョン選択（季節の島）。北極星→冬→春→夏→秋→北の空の順に解禁
+const ISLES=[
+ {id:'polaris',name:'北極星',total:1,wide:1},
+ {id:'winter',name:'冬の夜空',total:13,need:'北極星をクリアで解禁',prev:'polaris'},
+ {id:'spring',name:'春の夜空',total:10,need:'冬で1ステージクリアで解禁',prev:'winter'},
+ {id:'summer',name:'夏の夜空',total:14,need:'春で1ステージクリアで解禁',prev:'spring'},
+ {id:'autumn',name:'秋の夜空',total:9,need:'夏で1ステージクリアで解禁',prev:'summer'},
+ {id:'north',name:'北の空',total:5,need:'秋で1ステージクリアで解禁',prev:'autumn',wide:1}];
+const cleared=id=>(opt.dunClear||[]).filter(x=>x===id||x.startsWith(id+':')).length;
+const isleOpen=o=>!o.prev||cleared(o.prev)>0;
+function isleArt(id){
+  const base=(top,side,dark)=>`<ellipse cx="80" cy="92" rx="68" ry="17" fill="${top}"/><path d="M12 92q12 34 68 40 56-6 68-40" fill="${side}"/><path d="M40 124q40 10 80 0l-10 14q-30 8-60 0z" fill="${dark}"/>`;
+  const art={
+   polaris:`<ellipse cx="80" cy="96" rx="40" ry="10" fill="#3a2a78"/><path d="M40 96q40 26 80 0" fill="#24164e"/><circle cx="80" cy="62" r="26" fill="#ffd23f" opacity=".16"/><path d="M80 40l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" fill="#ffd23f"/>`,
+   winter:base('#8db8d8','#4b3a7a','#3a2a62')+`<ellipse cx="80" cy="88" rx="66" ry="15" fill="#f4f6ff"/><path d="M32 88l14-46 14 46z" fill="#2f6f6a"/><path d="M36 68l10-24 10 24q-10-6-20 0z" fill="#fff" opacity=".9"/><path d="M98 90l18-60 18 60z" fill="#3d3a8a"/><path d="M102 76q14-8 28 0M106 62q10-6 20 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="74" cy="82" r="9" fill="#fff"/><circle cx="74" cy="70" r="6" fill="#fff"/><circle cx="72" cy="69" r="1" fill="#2a1650"/><circle cx="76" cy="69" r="1" fill="#2a1650"/><g stroke="#ffd23f" stroke-width="1.2" opacity=".8" fill="none"><path d="M50 10L66 18L84 14M66 18L68 32"/></g><g fill="#ffd23f"><circle cx="50" cy="10" r="2.4"/><circle cx="66" cy="18" r="2"/><circle cx="84" cy="14" r="2.4"/><circle cx="68" cy="32" r="2"/></g>`,
+   spring:base('#8fc77a','#5a4030','#46301f')+`<ellipse cx="80" cy="88" rx="66" ry="15" fill="#a7dd8a"/><rect x="50" y="58" width="6" height="30" rx="2" fill="#6b4a33"/><circle cx="53" cy="52" r="22" fill="#ffb3d1"/><circle cx="40" cy="60" r="12" fill="#ffc6dc"/><circle cx="68" cy="58" r="13" fill="#ff9fc4"/><rect x="106" y="66" width="5" height="22" rx="2" fill="#6b4a33"/><circle cx="108" cy="60" r="16" fill="#ffc6dc"/><circle cx="120" cy="66" r="9" fill="#ffb3d1"/><g fill="#ffd6e7"><circle cx="82" cy="28" r="2"/><circle cx="94" cy="14" r="1.6"/><circle cx="72" cy="8" r="1.6"/></g>`,
+   summer:base('#3aa0c8','#3e3a6a','#2f2b56')+`<ellipse cx="80" cy="88" rx="66" ry="15" fill="#4fc3e8"/><ellipse cx="56" cy="86" rx="26" ry="8" fill="#f1dca0"/><g stroke="#3aa05a" stroke-width="3" stroke-linecap="round"><path d="M106 88V38M118 88V52"/></g><g fill="#5fd06e"><path d="M106 48l14-6-12 10zM106 62l-12-6 12 2zM118 58l12-6-10 10z"/></g><rect x="110" y="54" width="5" height="9" rx="1" fill="#ff5fb4"/><rect x="100" y="66" width="5" height="9" rx="1" fill="#ffd400"/><path d="M10 8q60 20 140 -6" stroke="#c9b6ec" stroke-width="14" opacity=".14" fill="none"/>`,
+   autumn:base('#c9a35a','#5a3a2a','#46301f')+`<ellipse cx="80" cy="88" rx="66" ry="15" fill="#d9b86a"/><rect x="56" y="60" width="6" height="28" rx="2" fill="#5a3a24"/><circle cx="59" cy="52" r="20" fill="#e8553a"/><circle cx="46" cy="60" r="11" fill="#ff8a1f"/><circle cx="72" cy="58" r="11" fill="#d23a2a"/><g stroke="#f4e3b0" stroke-width="2" stroke-linecap="round"><path d="M108 88q-4-20 4-34M116 88q0-18 8-30M100 88q-8-16-4-28"/></g><circle cx="114" cy="18" r="14" fill="#fff6d6"/>`,
+   north:base('#9fc4e0','#3a3a6e','#2a2a56')+`<ellipse cx="80" cy="88" rx="66" ry="15" fill="#e8f0ff"/><path d="M20 30q30-26 60-8t60-6" stroke="#5fe0a8" stroke-width="10" fill="none" opacity=".45" stroke-linecap="round"/><path d="M26 44q30-20 56-6t56-8" stroke="#7ef0d0" stroke-width="6" fill="none" opacity=".35" stroke-linecap="round"/><path d="M60 90l12-38 12 38z" fill="#2f6f6a"/><path d="M84 90l10-30 10 30z" fill="#2f5f7a"/><path d="M64 76q8-5 16 0M88 78q6-4 12 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`};
+  return art[id];
+}
+function paintMap(){
+  $('isles').innerHTML=ISLES.map(o=>{const open=isleOpen(o),c=o.id==='polaris'?cleared('polaris'):Math.max(0,cleared(o.id));
+    const sub=!open?o.need:o.id==='polaris'?(c?'クリア済み':'チュートリアル'):`★ ${c} / ${o.total}`;
+    return `<button class="isle${o.wide?' full':''}${open?'':' locked'}" data-id="${o.id}" aria-disabled="${!open}"><svg viewBox="0 0 160 145" aria-hidden="true"><g class="bob" style="animation-delay:${(o.id.length%4)*-.9}s">${isleArt(o.id)}</g></svg><b>${open?o.name:'？？？'}</b><small>${sub}</small></button>`}).join('');
+  $('mapMsg').textContent='';
+}
+function openMap(){wake();if(S&&!S.dun&&S.mode==='title')save();paintMap();$('title').hidden=true;$('dmap').hidden=false;$('dmap').scrollTop=0}
+$('dun').onclick=()=>{if(!cleared('polaris')&&!opt.tutDone){startDungeon();return}openMap()};
+$('mapBack').onclick=()=>{$('dmap').hidden=true;$('title').hidden=false};
+$('isles').onclick=e=>{const b=e.target.closest('.isle');if(!b)return;const o=ISLES.find(x=>x.id===b.dataset.id);
+  if(!isleOpen(o)){$('mapMsg').textContent=o.need;return}
+  if(o.id==='polaris'){$('dmap').hidden=true;startDungeon();return}
+  $('mapMsg').textContent=`${o.name}のステージマップは準備中です`};
 $('dif0').onclick=()=>startLoop(0);$('dif1').onclick=()=>startLoop(1);
 $('toTitle').onclick=()=>{if(S.dun){S=null;resume();return}if(S.mode==='over')newGame(S.chaos);else S.resumable=1;setMode('title')};
 let setFrom='title';
@@ -366,7 +425,7 @@ function openSet(){setFrom=S.mode;$('title').hidden=true;$('panel').hidden=true;
 $('openSet').onclick=openSet;$('toSet').onclick=openSet;
 $('back').onclick=()=>setMode(setFrom);
 for(const b of document.querySelectorAll('.menu[aria-disabled=true]'))b.onclick=e=>e.preventDefault();
-const busy=()=>!$('dif').hidden||!$('panel').hidden||!$('title').hidden||!$('settings').hidden||!$('icons').hidden||!$('howto').hidden||!$('tut').hidden;
+const busy=()=>!$('dmap').hidden||!$('dif').hidden||!$('panel').hidden||!$('title').hidden||!$('settings').hidden||!$('icons').hidden||!$('howto').hidden||!$('tut').hidden;
 // ---- 遊び方スライド
 {
   const B=['#ff3b3b','#2f7bff','#ffd400','#22c55e','#c38bff','#ff5fb4','#ff8a1f'];
@@ -755,7 +814,7 @@ function start(d){
   size();const ro=new ResizeObserver(size);ro.observe(app);requestAnimationFrame(t=>{last=t;frame(t)});
 }
 // ---- オフライン用の仕組みと、更新のお知らせ（タイトル画面でだけ出す）
-const VER='1.4';$('ver').textContent='ver '+VER;
+const VER='1.5';$('ver').textContent='ver '+VER;
 let waiting=null,reloading=false;
 const showUpd=()=>{$('upd').hidden=!(waiting&&!$('title').hidden)};
 new MutationObserver(showUpd).observe($('title'),{attributes:true,attributeFilter:['hidden']});
