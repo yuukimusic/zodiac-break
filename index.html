@@ -384,16 +384,16 @@ $('difBack').onclick=()=>{$('dif').hidden=true;$('title').hidden=false};
 function startLoop(c){wake();if(S&&S.mode==='title')save();const s=canResume(c);
   const run=()=>{if(s){S=s;queue=[];index()}else newGame(c);S.resumable=0;$('dif').hidden=true;setMode(S.stuck?'play':'wait')};
   if(!opt.tutDone&&!s){$('dif').hidden=true;openTut(run)}else run()}
-// ---- ダンジョン選択（季節の島）。北極星→冬→春→夏→秋→北の空の順に解禁
+// ---- ダンジョン選択（季節の惑星）。北極星→冬→春→夏→秋の順に解禁。北の空は春夏秋冬をすべてクリアで解禁
 const ISLES=[
  {id:'polaris',name:'北極星',total:1,wide:1},
- {id:'winter',name:'冬の夜空',total:13,need:'北極星をクリアで解禁',prev:'polaris'},
- {id:'spring',name:'春の夜空',total:10,need:'冬で1ステージクリアで解禁',prev:'winter'},
- {id:'summer',name:'夏の夜空',total:14,need:'春で1ステージクリアで解禁',prev:'spring'},
- {id:'autumn',name:'秋の夜空',total:9,need:'夏で1ステージクリアで解禁',prev:'summer'},
- {id:'north',name:'北の空',total:5,need:'秋で1ステージクリアで解禁',prev:'autumn',wide:1}];
+ {id:'winter',name:'冬の惑星',total:13,need:'北極星をクリアで解禁',prev:'polaris'},
+ {id:'spring',name:'春の惑星',total:10,need:'冬で1ステージクリアで解禁',prev:'winter'},
+ {id:'summer',name:'夏の惑星',total:14,need:'春で1ステージクリアで解禁',prev:'spring'},
+ {id:'autumn',name:'秋の惑星',total:9,need:'夏で1ステージクリアで解禁',prev:'summer'},
+ {id:'north',name:'北の空',total:5,need:'春夏秋冬のすべてのステージをクリアで解禁',all:['winter','spring','summer','autumn'],wide:1}];
 const cleared=id=>(opt.dunClear||[]).filter(x=>x===id||x.startsWith(id+':')).length;
-const isleOpen=o=>!o.prev||cleared(o.prev)>0;
+const isleOpen=o=>o.all?o.all.every(id=>cleared(id)>=ISLES.find(x=>x.id===id).total):!o.prev||cleared(o.prev)>0;
 function isleArt(id){
   const base=(top,side,dark)=>`<ellipse cx="80" cy="92" rx="68" ry="17" fill="${top}"/><path d="M12 92q12 34 68 40 56-6 68-40" fill="${side}"/><path d="M40 124q40 10 80 0l-10 14q-30 8-60 0z" fill="${dark}"/>`;
   const art={
