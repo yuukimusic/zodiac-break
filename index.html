@@ -126,6 +126,8 @@ label.row{cursor:pointer}
 .menu.main{background:var(--red);min-height:70px;font-size:21px;box-shadow:0 4px 0 #5a24c2}
 .menu.main small{color:#efe4ff}
 .menu:active{transform:translateY(3px);box-shadow:0 1px 0 #170b30}
+.menu.main[aria-disabled=true]{background:var(--red);color:#fff;box-shadow:0 4px 0 #5a24c2}
+.menu.main[aria-disabled=true] small{color:#efe4ff;border-color:#efe4ff88}
 .menu[aria-disabled=true]{background:#24143f;color:#7d6aa3;box-shadow:none;cursor:default}
 .menu[aria-disabled=true]:active{transform:none}
 .menu[aria-disabled=true] small{color:#7d6aa3;border:1px solid #4a3a6e;border-radius:6px;padding:1px 7px}
@@ -280,10 +282,10 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
   <div id="wallet" aria-label="コイン"><i class="coin"></i><b id="walv">0</b></div>
   <div class="logo"><img id="logoIcon" alt="" src="icons/ball-192.png"><b>Zodiac Break</b></div>
   <p class="rec" id="rec"></p>
-  <button class="menu" id="dun">ダンジョンモード<small id="dunSub">チュートリアル</small></button>
+  <button class="menu main" id="dun">ダンジョンモード<small id="dunSub">チュートリアル</small></button>
   <button class="menu main" id="loop">ループモード<small id="loopSub">ハイスコアを狙う</small></button>
-  <button class="menu" aria-disabled="true">コレクション<small>準備中</small></button>
-  <button class="menu" id="gachaBtn">ガチャ<small>1回 300,000</small></button>
+  <button class="menu main" aria-disabled="true">コレクション<small>準備中</small></button>
+  <button class="menu main" id="gachaBtn">ガチャ<small>1回 300,000</small></button>
   <div class="pair"><button class="menu" id="openTut">遊び方</button><button class="menu" id="openSet">設定</button></div>
   <p class="ver" id="ver"></p>
   <div id="upd" hidden><span>新しいバージョンがあります</span><button id="updBtn">更新</button></div>
@@ -1158,7 +1160,7 @@ function start(d){
   size();const ro=new ResizeObserver(size);ro.observe(app);requestAnimationFrame(t=>{last=t;frame(t)});
 }
 // ---- オフライン用の仕組みと、更新のお知らせ（タイトル画面でだけ出す）
-const VER='1.8';$('ver').textContent='ver '+VER;
+const VER='1.9';$('ver').textContent='ver '+VER;
 let waiting=null,reloading=false;
 const showUpd=()=>{$('upd').hidden=!(waiting&&!$('title').hidden)};
 new MutationObserver(showUpd).observe($('title'),{attributes:true,attributeFilter:['hidden']});
