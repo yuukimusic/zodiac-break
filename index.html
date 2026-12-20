@@ -359,7 +359,6 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
  </section>
  <section id="settings" hidden><div class="in">
   <div class="head"><h1>設定</h1><button class="back" id="back">もどる</button></div>
-  <label class="row" for="line">リセットライン<input type="checkbox" id="line"></label>
   <div class="row">効果音<div class="seg" id="snd"><button data-v="0">オフ</button><button data-v="1">オン</button></div></div>
   <button class="wide" id="openIcons"><img id="curIcon" alt="" src="icons/ball-192.png">ホーム画面のアイコンを変更</button>
   <h2>アイテム一覧</h2><p class="inote">タップすると、そのアイテムのおためしプレイができます。</p>
@@ -439,7 +438,7 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
  <div id="toast" hidden aria-live="polite"><img id="toastImg" alt=""><div><small>NEW！</small><b id="toastTxt"></b></div></div>
  <section id="icons" hidden><div class="in">
   <div class="head"><h1>アイコン</h1><button class="back" id="backIcons">もどる</button></div>
-  <div id="iconGrid"></div>
+  <div id="iconGrid"></div><p class="note">12星座のアイコンは、十二星座の惑星でその星座のステージをレベル2まで進めるともらえます（2回目以降の挑戦から）。</p>
  </div></section>
  <section id="howto" hidden><div class="in">
   <div class="head"><h1>アイコンの変え方</h1></div>
@@ -857,7 +856,7 @@ function grant(r){
   if(r.k==='frag'){addFrag(r.c,r.n);return}
   if(r.k==='light'){wal.light++;return}
   const o=wal.col[r.id];
-  if(!o){wal.col[r.id]={lv:1,exp:0};r.nw=1;if(!wal.main)wal.main=r.id;if(ZID[r.id]){opt.owned=[...new Set([...(opt.owned||[]),ZID[r.id]])];store('bk-opt',opt)}return}
+  if(!o){wal.col[r.id]={lv:1,exp:0};r.nw=1;if(!wal.main)wal.main=r.id;return}
   if(o.lv>=MAXLV){wal.coin+=30000;r.cash=30000;return}
   r.from=o.lv;r.xp=DUPX[r.k];addExp(r.id,r.xp);r.to=o.lv}
 function pull(n){if(wal.coin<n*COST)return null;wal.coin-=n*COST;const res=[];for(let i=0;i<n;i++)res.push(roll(false));
@@ -1059,13 +1058,15 @@ function lapEnd(){
   if(S.hold)wal.coin+=S.coin;wal.coin+=rw+gift;S.coin+=rw;S.hold=0;
   let got=null;if(d.cid){const c=CATI[d.cid],p=d.zod!=null?.10*16/c.n**2:DROP[Math.min(d.lv,3)-1][RARE(c.n)-1]/100;
     if(Math.random()<p){got={k:d.zod!=null?'zod':'r'+RARE(c.n),id:d.cid};grant(got)}}
+  // 十二星座の惑星をレベル2まで終えると、その星座のホーム画面アイコン
+  let icon='';if(d.zod!=null&&d.lv>=2){const ic=ZID[d.cid];if(!(opt.owned||[]).includes(ic)){opt.owned=[...new Set([...(opt.owned||[]),ic])];icon=ic}}
   d.reward={run:S.coin-rw,rw,gift,got};saveWal();
   opt.dunClear=[...new Set([...(opt.dunClear||[]),d.key])];store('bk-opt',opt);
   if(!S.loop){d.ph='clear';setMode('clear');return}
   d.lv++;lapSetup();d.ph='road';d.d0=S.depth;d.goal=S.depth+d.goalBase;d.round=0;d.arrow=null;d.rocks=[];d.on=d.stars.map(()=>0);d.tg=d.stars.map(()=>1);
   for(const st of d.stars){st.x=st.bx;st.y=st.by}
   pops.push({x:W/2,y:H*.55,t:2,s:`レベル${d.lv}！`,z:34});tone(523,.5,.12,'triangle',1047);
-  guide((d.lv>3?'壁と球が速くなった！':'ギミックが増えた！')+(got?`　${CATI[got.id].ja}を手に入れた！`:'')+`　コイン ＋${rw.toLocaleString()}`,4);
+  guide((icon?`${CATI[d.cid].ja}のアイコンをゲット！（設定から変えられます）　`:'')+(d.lv>3?'壁と球が速くなった！':'ギミックが増えた！')+(got?`　${CATI[got.id].ja}を手に入れた！`:'')+`　コイン ＋${rw.toLocaleString()}`,4);
 }
 function gainFrag(c){const o=wal.orb[c];addFrag(c,1);S.dun.frag++;if(wal.orb[c]>o)pops.push({x:W/2,y:H*.5,t:1.6,s:`${WEEK[c][2]}のオーブが完成！`,z:22})}
 function bossUpdate(dt){
@@ -1136,7 +1137,7 @@ function record(){if(S.dun||S.prac)return;const b=bests[BK(S.chaos)];b.depth=Mat
 // モード切替：今の続きを保存し、もう片方の続きを読み込む
 function canResume(c){const s=load(SAVE(c));return s&&s.v===4&&s.blocks&&s.balls&&s.mode!=='over'&&(s.mode!=='title'||s.resumable)?s:null}
 function resume(){const s=canResume(0)||canResume(1);if(s){S=s;queue=[];index();S.resumable=1}else{S=null;newGame(0);S.resumable=0}setMode('title')}
-{$('line').checked=!!opt.line;$('line').onchange=()=>{opt.line=$('line').checked?1:0;store('bk-opt',opt)}}
+opt.line=1; // リセットラインはいつもあり
 
 // ---- 操作：指の移動量ぶんだけバーが動く
 const app=$('app'),scale=()=>cv.clientWidth/W;
@@ -1416,7 +1417,7 @@ function start(d){
   size();const ro=new ResizeObserver(size);ro.observe(app);requestAnimationFrame(t=>{last=t;frame(t)});
 }
 // ---- オフライン用の仕組みと、更新のお知らせ（タイトル画面でだけ出す）
-const VER='2.4';$('ver').textContent='ver '+VER;
+const VER='2.5';$('ver').textContent='ver '+VER;
 let waiting=null,reloading=false;
 const showUpd=()=>{$('upd').hidden=!(waiting&&!$('title').hidden)};
 new MutationObserver(showUpd).observe($('title'),{attributes:true,attributeFilter:['hidden']});
