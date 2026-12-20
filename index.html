@@ -584,7 +584,7 @@ function nextRow(){
 function shift(){
   for(const b of S.blocks)b.r++;
   S.lines=(S.lines||[]).map(r=>r+1);if(A()&&opt.line&&!S.prac&&ph()!=='bonus'&&S.depth>0&&S.depth%LINE===0)S.lines.push(0);
-  for(const b of nextRow())if(!(ph()==='boss'&&(S.dun.tut?b.c>=6&&b.c<=10:Math.random()<.35)))S.blocks.push(Object.assign(b,{r:0}));
+  const wk=S.dun&&S.dun.week!=null?S.dun.col:-1;for(const b of nextRow()){if(wk>=0)b.k=wk;if(!(ph()==='boss'&&(S.dun.tut?b.c>=6&&b.c<=10:Math.random()<.35)))S.blocks.push(Object.assign(b,{r:0}))}
   S.depth++;index();
 }
 function serve(){Object.assign(S,{balls:[{x:S.px,y:PY-R,dx:.35,dy:-.94,idle:0}],stuck:true,wide:0,wideT:0,pierceT:0,slowT:0,fever:0,gunT:0,boomN:0,magT:0,stopT:0,shots:[],combo:0,items:[],coins:[]})}
@@ -1028,6 +1028,7 @@ function startDungeon(key='polaris'){
   wake();if(S&&!S.dun&&S.mode==='title')save();
   const run=()=>{const def=stageDef(key);S=null;newGame(0);S.hold=def.week!=null||isCleared(key)?0:1;S.loop=isCleared(key)&&def.week==null&&!def.tut;
     S.dun={...def,ph:def.week!=null?'week':'road',lv:1,d0:0,goalBase:def.goal,bt:0,round:0,on:def.stars.map(()=>0),tg:def.stars.map(()=>1),hp:def.stars.map(()=>1),litT:def.stars.map(()=>0),cd:0,arrow:null,arrowDone:0,nextArrow:7,bonusT:0,stun:0,rocks:[],shT:0,rkT:0,frag:0};
+    if(def.week!=null){for(const b of S.blocks)b.k=def.col;for(const r of S.feed)for(const b of r)b.k=def.col} // 曜日の惑星はその日の色だけ
     lapSetup();S.resumable=0;setMode('play');
     guide(def.week!=null?`${def.name}：3分間、${WEEK[def.week][2]}のブロックからかけらを集めよう`:`ダンジョン：${def.name}　${def.goal}段進むとボスが現れます`)};
   if(!opt.tutDone)openTut(run);else run();
@@ -1187,7 +1188,7 @@ function damage(b,pow){
   for(let n=0;n<5&&parts.length<320;n++)parts.push({x:x+rnd(16)-8,y:y+rnd(8)-4,vx:rnd(260)-130,vy:60-rnd(240),a:rnd(6),s:2.5+rnd(4),t:1,c:b.t==='b'?(Math.random()<.5?'#fff':'#222'):b.t==='B'?(Math.random()<.5?'#fff':'#111'):COL[b.k]});
   if(S.fever<=0&&(S.gauge+=1+orbB(0))>=FULL){S.gauge=0;S.fever=5;freeze=calm?0:.12;shake=1;pops.push({x:W/2,y:H*.62,t:1.5,s:'フィーバー！',z:38});tone(262,.5,.12,'sawtooth',1047)}
   if(S.fever>0){S.fc=(S.fc||0)+1;earn(ph()==='bonus'?Math.max(1,Math.round(feverCoin(S.fc)*.12)):feverCoin(S.fc),x,y)}
-  if(S.dun&&S.dun.week!=null&&b.k===S.dun.col&&b.t==='n'&&Math.random()<.02)(S.frags||(S.frags=[])).push({x:clamp(x,12,W-12),y,ph:rnd(6)});
+  if(S.dun&&S.dun.week!=null&&b.k===S.dun.col&&b.t==='n'&&Math.random()<.003)(S.frags||(S.frags=[])).push({x:clamp(x,12,W-12),y,ph:rnd(6)});
   if(S.fever>0){}else if(!S.prac&&Math.random()<.03&&(S.coins||(S.coins=[])).length<6)S.coins.push({x:clamp(x,12,W-12),y,ph:rnd(6)});
   if(!S.prac&&wal.main&&wal.col[wal.main]&&(S.xb=(S.xb||0)+1)>=10){S.xb=0;if(addExp(wal.main,1))pops.push({x:W/2,y:H*.5,t:1.5,s:`${CATI[wal.main].ja} Lv${wal.col[wal.main].lv}！`,z:20})}
   S.dry++;
@@ -1415,7 +1416,7 @@ function start(d){
   size();const ro=new ResizeObserver(size);ro.observe(app);requestAnimationFrame(t=>{last=t;frame(t)});
 }
 // ---- オフライン用の仕組みと、更新のお知らせ（タイトル画面でだけ出す）
-const VER='2.2';$('ver').textContent='ver '+VER;
+const VER='2.3';$('ver').textContent='ver '+VER;
 let waiting=null,reloading=false;
 const showUpd=()=>{$('upd').hidden=!(waiting&&!$('title').hidden)};
 new MutationObserver(showUpd).observe($('title'),{attributes:true,attributeFilter:['hidden']});
