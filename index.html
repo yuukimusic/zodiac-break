@@ -272,6 +272,68 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
 .gflash{position:absolute;inset:0;background:#fff;pointer-events:none;animation:gfl .5s ease-out forwards;z-index:3}
 @keyframes gfl{from{opacity:.85}to{opacity:0}}
 #imp .askc b{font-size:18px}
+
+#col{position:absolute;inset:0;background:#140a2e;color:#f6efff;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#col[hidden],#cdet[hidden],#cpick[hidden],#cview[hidden]{display:none}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px}
+.chead b{font-size:19px;text-align:center;flex:1}
+.chead small{width:72px;text-align:right;font-size:13px;font-weight:800;color:#ffd23f}
+.chead .back{color:#24123f}
+.chead span{width:72px}
+.ctabs{display:flex;gap:6px;overflow-x:auto;padding:0 14px 8px;scrollbar-width:none;flex:none}
+.ctabs::-webkit-scrollbar{display:none}
+.ctabs button{flex:none;height:36px;padding:0 14px;border-radius:999px;background:#2a1a55;color:#c9b6ec;font-size:13px;font-weight:800}
+.ctabs [aria-pressed=true]{background:#f6efff;color:#24123f}
+.corbs{display:flex;gap:4px;justify-content:space-between;padding:0 14px 8px;flex:none}
+.corbs span{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:800;color:#e4d9f7;background:#1d0f3b;border-radius:10px;padding:5px 0 4px;line-height:1.25}
+.corbs i{width:16px;height:16px;border-radius:50%;margin-bottom:2px;box-shadow:inset -2px -3px 0 #0004,0 0 6px currentColor}
+.corbs small{font-size:9px;color:#a99ad0;font-weight:700}
+.cgrid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px 14px max(16px,env(safe-area-inset-bottom));align-content:start;touch-action:pan-y}
+.ccard{position:relative;background:#1d0f3b;border-radius:14px;padding:6px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;color:#f6efff;border:2px solid transparent}
+.ccard svg{width:100%;max-width:90px;aspect-ratio:1;display:block}
+.ccard b{font-size:12px;line-height:1.25;text-align:center}
+.ccard small{font-size:10px;font-weight:800;color:#c9b6ec}
+.ccard.no{color:#6d5f96;cursor:default}
+.ccard.no b,.ccard.no small{color:#6d5f96}
+.ccard.main{border-color:#ffd23f}
+.ccard .mk{position:absolute;top:4px;left:6px;font-size:9px;font-weight:900;background:#ffd23f;color:#24123f;border-radius:5px;padding:0 5px}
+#cdet{position:absolute;inset:0;background:#0d0622;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);z-index:2}
+.cbody{flex:1;overflow:auto;padding:0 16px max(18px,env(safe-area-inset-bottom));touch-action:pan-y}
+.cfigw{background:radial-gradient(circle,#24164e,#0d0622 70%);border-radius:18px;margin:0 auto;max-width:340px}
+#cfig{width:100%;aspect-ratio:1;display:block}
+#cfig .slot{cursor:pointer}
+.chint{text-align:center;font-size:12px;color:#a99ad0;margin:4px 0 8px}
+.crow{display:flex;justify-content:space-between;align-items:baseline;font-weight:900}
+.crow span{font-size:13px;color:#ffd23f}
+.cbar{height:8px;border-radius:4px;background:#2a1a55;margin-top:4px;overflow:hidden}
+.cbar i{display:block;height:100%;background:#8b4dff;border-radius:4px}
+#cExpT{margin:3px 0 8px;font-size:11px;color:#a99ad0;text-align:right}
+.ceff{background:#1d0f3b;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6}
+.ceff b{color:#ffd23f}
+.ceff p{margin:0}
+.ceff .off{color:#8d80b5}
+.cbtns{display:flex;gap:10px;margin-top:12px}
+.cbtns button{flex:1;height:50px;border-radius:12px;background:#3a2270;color:#fff;font-size:15px;font-weight:900}
+#cMain{background:var(--red);box-shadow:0 4px 0 #5a24c2}
+#cMain:disabled{background:#2e1d55;color:#a99ad0;box-shadow:none}
+#cpick{position:fixed;inset:0;background:rgba(8,3,20,.7);display:flex;align-items:flex-end;justify-content:center;z-index:6}
+.cpk{width:100%;max-width:520px;background:#f6efff;color:#24123f;border-radius:20px 20px 0 0;padding:14px 14px max(14px,env(safe-area-inset-bottom))}
+.cpk>b{display:block;font-size:16px;margin-bottom:8px}
+.cprow{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #e2d6f7;font-size:14px;font-weight:800}
+.cprow i{width:24px;height:24px;border-radius:50%;flex:none;box-shadow:inset -2px -3px 0 #0003}
+.cprow span{flex:1}
+.cprow button{height:40px;padding:0 12px;border-radius:10px;background:#e2d6f7;font-size:13px;font-weight:800}
+.cprow button.go{background:var(--red);color:#fff}
+.cprow button:disabled{opacity:.35}
+.cpk .back{width:100%;margin-top:8px;color:#24123f}
+#cview{position:fixed;inset:0;background:#000;z-index:7;display:grid;place-items:center}
+#cviewSvg{width:min(100vw,100vh);height:min(100vw,100vh)}
+#cview .tw{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.45}}
+#cviewX{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;height:44px;padding:0 16px;border-radius:999px;background:#ffffff22;color:#fff;font-weight:800}
+#cviewName{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#ffffffaa;font-size:15px;font-weight:800;letter-spacing:.1em;margin:0}
+#cview.bare #cviewX,#cview.bare #cviewName{display:none}
+@media (prefers-reduced-motion:reduce){#cview .tw{animation:none}}
 </style></head><body>
 <main id="app">
  <div id="hud"><span><small id="unit">到達</small><span id="stage">0m</span></span><span id="score">0</span><span id="cn"><i class="coin"></i><span id="cnv">0</span></span><span id="lives" aria-label="残り"></span><button id="pause" aria-label="一時停止"><i></i></button></div>
@@ -289,7 +351,7 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
   <p class="rec" id="rec"></p>
   <button class="menu main" id="dun">ダンジョンモード<small id="dunSub">チュートリアル</small></button>
   <button class="menu main" id="loop">ループモード<small id="loopSub">ハイスコアを狙う</small></button>
-  <button class="menu main" aria-disabled="true">コレクション<small>準備中</small></button>
+  <button class="menu main" id="colBtn">コレクション<small id="colSub"></small></button>
   <button class="menu main" id="gachaBtn">ガチャ<small>1回 300,000</small></button>
   <div class="pair"><button class="menu" id="openTut">遊び方</button><button class="menu" id="openSet">設定</button></div>
   <p class="ver" id="ver"></p>
@@ -337,6 +399,27 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
    <div id="rates" hidden></div>
   </div>
   <div id="gRes" hidden><div id="gCards" aria-live="polite"></div><div class="gnav"><button id="gSkip">スキップ</button><button id="gNext">次へ</button><button id="gDone">OK</button></div></div>
+ </section>
+
+ <section id="col" hidden aria-label="コレクション">
+  <div class="chead"><button class="back" id="colBack">もどる</button><b>コレクション</b><small id="colCount"></small></div>
+  <div class="ctabs" id="ctabs"></div>
+  <div class="corbs" id="corbs"></div>
+  <div class="cgrid" id="cgrid"></div>
+  <div id="cdet" hidden>
+   <div class="chead"><button class="back" id="cdetBack">もどる</button><b id="cName"></b><span></span></div>
+   <div class="cbody">
+    <div class="cfigw"><svg id="cfig" viewBox="-62 -62 124 124" role="group" aria-label="星座の星（タップでオーブをはめる）"></svg></div>
+    <p class="chint">星をタップすると、オーブをはめたり外したりできます</p>
+    <div class="corbs" id="corbs2" style="padding:0 0 10px"></div>
+    <div class="crow"><span id="cRank"></span><b id="cLv"></b></div>
+    <div class="cbar"><i id="cExp"></i></div><p id="cExpT"></p>
+    <div class="ceff" id="cEff"></div>
+    <div class="cbtns"><button id="cMain">メインにする</button><button id="cView">ながめる</button></div>
+   </div>
+  </div>
+  <div id="cpick" hidden><div class="cpk" role="dialog" aria-labelledby="cpT"><b id="cpT">オーブを選ぶ</b><div id="cpList"></div><button class="back" id="cpX">とじる</button></div></div>
+  <div id="cview" hidden><svg id="cviewSvg" viewBox="-62 -62 124 124" aria-hidden="true"></svg><button id="cviewX">とじる</button><p id="cviewName"></p></div>
  </section>
  <section id="tut" hidden aria-label="遊び方">
   <div class="tbar"><b>遊び方</b><span id="dots"></span><button id="skip">スキップ</button></div>
@@ -419,12 +502,18 @@ const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return nu
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const opt=Object.assign({spd:1,snd:0,mode:'A',line:1,gv:0},load('bk-opt')),bests=Object.assign({A:{depth:0,score:0},B:{depth:0,score:0},X:{depth:0,score:0}},load('bk-best4'));
 // コインと星座（ガチャ）：coin=持っているコイン、col={星座id:{lv,exp}}、frag=曜日の色ごとのオーブのかけら、light=光のオーブ、main=育てる星座
-const WAL0=()=>({coin:0,col:{},frag:[0,0,0,0,0,0,0],light:0,main:'',gift:0});
+const WAL0=()=>({coin:0,col:{},frag:[0,0,0,0,0,0,0],orb:[0,0,0,0,0,0,0],eq:{},light:0,main:'',gift:0});
 let wal=Object.assign(WAL0(),load('bk-wal')),walDirty=0;
 const saveWal=()=>{store('bk-wal',wal);walDirty=0};
 const MAXLV=99,need=lv=>Math.round(20*lv**1.5);
 function addExp(id,x){const o=wal.col[id];if(!o||o.lv>=MAXLV)return 0;const a=o.lv;o.exp+=x;while(o.lv<MAXLV&&o.exp>=need(o.lv)){o.exp-=need(o.lv);o.lv++}if(o.lv>=MAXLV)o.exp=0;walDirty=1;return o.lv-a}
 let fly=[];
+function addFrag(c,n){wal.frag[c]+=n;while(wal.frag[c]>=10){wal.frag[c]-=10;wal.orb[c]++}walDirty=1}
+// 光のオーブはなくなった：持っていたらオーブ1つ（かけら10個）に変える
+if(wal.light>0){for(let i=0;i<wal.light;i++)wal.orb[ri(7)]++;wal.light=0;saveWal()}
+for(let c=0;c<7;c++)if(wal.frag[c]>=10)addFrag(c,0);
+// メインの星座の穴を全部同じ色で埋めると、その色の効果（星の数×0.5%）
+function orbB(c){const id=wal.main,o=id&&CATI[id],e=o&&wal.eq[id];if(!e||e.length!==o.n||!e.every(x=>x===c))return 0;return o.n*.005}
 // chaos：球1.2倍、壁1.5倍、爆弾とアイテム2倍、ライフ2
 const CX=()=>!!(S&&S.chaos),BK=c=>c?'X':'A',SAVE=c=>'bk-save4A'+(c?'X':'');
 opt.mode='A';
@@ -466,7 +555,7 @@ function makeStage(n,rows){
       const k=(cs+[Math.floor(r/z),Math.floor((c+1)/z),Math.floor((r+c)/3),Math.floor(Math.hypot(MID-c,(r-mid)*.7)/z),Math.floor(noise[cell(c,r,3,3)]*NC)][cm])%NC,q=Math.random();
       let hp=1,t='n';
       if(n>=3&&q<Math.min(.02+n*.01,.25))hp=n>=10&&q<.06?3:2;
-      else if(q>(CX()?.97:.985))t='b';
+      else if(q>1-(CX()?.03:.015)*(1+orbB(6)))t='b';
       else if(n>=5&&q>.955&&c<MID-1&&r<rows-1&&!out.some(o=>o.t==='s'&&Math.abs(o.r-r)<3&&Math.abs(o.c-c)<3))t='s';
       out.push({c,r,hp,t,k});if(c<MID)out.push({c:COLS-1-c,r,hp,t,k});
     }
@@ -504,30 +593,32 @@ function newGame(ch=CX()){
   for(let i=0;i<15;i++)shift();
   S.depth=0;S.lines=[];serve();
 }
-const padW=()=>72+S.wide*38;
+const padW=()=>(72+S.wide*38)*(S.shrinkT>0?.7:1)*(1+orbB(2));
 
 // ---- 進行
-function hud(){const d=S.dun;$('unit').textContent=S.prac?'おためし':d?(d.ph==='road'?d.name+'まで':d.name):CX()?'chaos・深さ':'深さ';$('stage').textContent=S.prac?ZNAME(S.prac.k):d?(d.ph==='road'?Math.max(0,d.goal-S.depth)+'段':d.ph==='boss'?`${d.round+1}周目 / ${ROUNDS}`:'ボーナス'):S.depth+U();$('score').textContent=S.score.toLocaleString();$('cnv').textContent=(S.coin||0).toLocaleString();$('lives').textContent='♥'.repeat(clamp(S.lives,0,MAXH))+'♡'.repeat(clamp(MAXH-S.lives,0,MAXH))}
+function hud(){const d=S.dun;$('unit').textContent=S.prac?'おためし':d?(d.week!=null?d.name:(d.lv>1?`Lv${d.lv} `:'')+(d.ph==='road'?d.name+'まで':d.name)):CX()?'chaos・深さ':'深さ';$('stage').textContent=S.prac?ZNAME(S.prac.k):d?(d.week!=null?`残り ${Math.floor(Math.ceil(d.time)/60)}:${String(Math.ceil(d.time)%60).padStart(2,'0')}`:d.ph==='road'?Math.max(0,d.goal-S.depth)+'段':d.ph==='boss'?`${Math.min(d.round+1,d.rounds)}周目 / ${d.rounds}`:'ボーナス'):S.depth+U();$('score').textContent=S.score.toLocaleString();$('cnv').textContent=(S.coin||0).toLocaleString();$('lives').textContent='♥'.repeat(clamp(S.lives,0,MAXH))+'♡'.repeat(clamp(MAXH-S.lives,0,MAXH))}
 function save(){if(walDirty)saveWal();if(S&&!S.dun&&!S.prac)store(SAVE(S.chaos),S)}
 let armed=false;
 function setMode(m){
   S.mode=m;armed=false;hud();
   const best=bests[BK(S.chaos)];
-  const t={pause:S.prac?['一時停止中',`おためし：${ZNAME(S.prac.k)}（${ITEMS[S.prac.k][1]}）`,'つづける','おわる']:['一時停止中',S.dun?`ダンジョン：${S.dun.name}${S.dun.tut?'（チュートリアル）':''}`:`ループモード（${S.chaos?'chaos':'normal'}）・${S.depth}${U()}地点。閉じても続きから遊べます。`,'つづける','最初からやり直す'],
-    clear:S.dun&&!S.dun.tut?[`${S.dun.name}が灯りました！`,(S.dun.idx+1<PLAY?'次のステージが現れました。':'この先のステージは準備中です。')+rwTxt(),'ステージマップへ','']:['北極星が灯りました！','さあ、ほかの星座も灯しに行きましょう！'+rwTxt(),'ダンジョンへ',''],
-    over:S.dun?['ゲームオーバー',`${S.dun.name}に、もう一度挑戦しよう。`+(S.hold&&S.coin?`\n今回のコイン（${S.coin.toLocaleString()}枚）は、クリアするともらえます。`:S.coin?`\nコイン ＋${S.coin.toLocaleString()}枚`:''),'もう一度','']:['ゲームオーバー',`${S.depth}${U()}・スコア ${S.score.toLocaleString()}（最高 ${best.depth}${U()}・${best.score.toLocaleString()}）`+(S.coin?`\nコイン ＋${S.coin.toLocaleString()}枚`:''),'もう一度','']}[m];
+  const DN=S.dun,got=DN&&DN.reward&&DN.reward.got,gotT=DN&&DN.cid&&DN.reward?(got?`\n${DN.name}を手に入れた！`:`\n${DN.name}は手に入らなかった…（挑戦するたびにチャンスがあります）`):'';
+  const t={pause:S.prac?['一時停止中',`おためし：${ZNAME(S.prac.k)}（${ITEMS[S.prac.k][1]}）`,'つづける','おわる']:['一時停止中',S.dun?`ダンジョン：${S.dun.name}${S.dun.tut?'（チュートリアル）':''}${S.dun.lv>1?`・レベル${S.dun.lv}`:''}`+(S.hold?'\nマップへもどると、今回のコインはもらえません。':'\nマップへもどっても、ここまでのコインはもらえます。'):`ループモード（${S.chaos?'chaos':'normal'}）・${S.depth}${U()}地点。閉じても続きから遊べます。`,'つづける','最初からやり直す'],
+    clear:DN&&DN.week!=null?[`${DN.name}をクリア！`,`${WEEK[DN.week][2]}のかけらを ${DN.frag}個 集めました。`+rwTxt(),'ダンジョンへ','']:DN&&DN.zod!=null?[`${DN.name}が灯りました！`,'まだまだ挑戦できます。'+gotT+rwTxt(),'ダンジョンへ','']:S.dun&&!S.dun.tut?[`${S.dun.name}が灯りました！`,(S.dun.idx+1<PLAY?'次のステージが現れました。':'この先のステージは準備中です。')+gotT+rwTxt(),'ステージマップへ','']:['北極星が灯りました！','さあ、ほかの星座も灯しに行きましょう！'+rwTxt(),'ダンジョンへ',''],
+    over:DN&&DN.week!=null?['ゲームオーバー',`${WEEK[DN.week][2]}のかけらを ${DN.frag}個 集めました。`+(S.coin?`\nコイン ＋${S.coin.toLocaleString()}枚`:''),'もう一度','']:S.dun?['ゲームオーバー',(S.loop?`レベル${S.dun.lv}まで進みました。`:`${S.dun.name}に、もう一度挑戦しよう。`)+(S.hold&&S.coin?`\n今回のコイン（${S.coin.toLocaleString()}枚）は、クリアするともらえます。`:S.coin?`\nコイン ＋${S.coin.toLocaleString()}枚`:''),'もう一度','']:['ゲームオーバー',`${S.depth}${U()}・スコア ${S.score.toLocaleString()}（最高 ${best.depth}${U()}・${best.score.toLocaleString()}）`+(S.coin?`\nコイン ＋${S.coin.toLocaleString()}枚`:''),'もう一度','']}[m];
   $('panel').hidden=!t;$('title').hidden=m!=='title';$('settings').hidden=true;$('pause').style.visibility=m==='play'||m==='wait'?'visible':'hidden';
   if(m!=='play'&&m!=='wait'){touch=null;keys={};toastQ=[];clearTimeout(toastT);toastT=0;$('toast').hidden=true;clearTimeout(guideT);$('guide').hidden=true}
-  document.querySelector('#panel .btns').style.display=m==='clear'||S.prac?'none':'';if(!S.prac)$('pracEnd').hidden=true;
+  $('toTitle').textContent=S.dun?'マップへ':'タイトルへ';document.querySelector('#panel .btns').style.display=m==='clear'||S.prac?'none':'';if(!S.prac)$('pracEnd').hidden=true;
   if(t){$('ttl').textContent=t[0];$('msg').textContent=t[1];$('go').textContent=t[2];$('alt').textContent=t[3];$('alt').style.display=t[3]?'':'none'}
   if(m==='title'){const a=bests.A,x=bests.X;$('rec').textContent=[a.depth?`normal ${a.depth}段`:'',x.depth?`chaos ${x.depth}段`:''].filter(Boolean).join('　')||'';$('loopSub').textContent=canResume(0)||canResume(1)?'つづきから':'normal / chaos';$('dunSub').textContent=(opt.dunClear||[]).includes('polaris')?'北極星 クリア済み':'チュートリアル'}
-  $('dif').hidden=true;$('dmap').hidden=true;$('smap').hidden=true;$('gacha').hidden=true;
+  $('dif').hidden=true;$('dmap').hidden=true;$('smap').hidden=true;$('gacha').hidden=true;$('col').hidden=true;
   if(m==='title')paintCoin();
   save();
 }
 $('go').onclick=()=>{
   wake();
   if(S.dun&&S.mode==='clear'){const se=S.dun.season;S=null;resume();if(se)openSeason(se);else openMap();return}
+  if(S.dun&&S.mode==='over'&&S.dun.week!=null){startDungeon('week:'+new Date().getDay());return}
   if(S.dun&&S.mode==='over'){startDungeon(S.dun.key);return}
   if(S.mode==='over')newGame(S.chaos);
   setMode(S.stuck?'play':'wait');
@@ -631,7 +722,7 @@ $('smapBack').onclick=()=>{$('smap').hidden=true;openMap()};
 $('smapSvg').onclick=e=>{const n=e.target.closest('.node');if(!n)return;const i=+n.dataset.i,se=curSeason,c=SEAS[se][i];
   if(!shown(se,i)){$('sheet').hidden=true;$('smapMsg').textContent=i>=PLAY&&i>0&&isCleared(`${se}:${i-1}`)?'このステージは準備中です':'前のステージをクリアすると現れます';return}
   pickStage=i;$('smapMsg').textContent='';$('sheetFig').innerHTML=figSVG(c,100,'#c9b6ec');$('sheetName').textContent=c.ja;
-  $('sheetSub').textContent=`ステージ${i+1}　星${c.n}個　${'★'.repeat(RARE(c.n))}`;$('sheetMagic').textContent='魔法：矢';
+  $('sheetSub').textContent=`ステージ${i+1}　星${c.n}個　${'★'.repeat(RARE(c.n))}`;{const d=stageDef(`${se}:${i}`);$('sheetMagic').textContent='ギミック：'+d.gimOrder.slice(0,d.base).map(g=>GJA[g]).join('・')+(isCleared(`${se}:${i}`)?'（クリア済み：レベル2からループ）':'')}
   $('sheetGo').textContent=isCleared(`${se}:${i}`)?'もう一度挑戦する':'挑戦する';$('sheet').hidden=false};
 $('sheetX').onclick=()=>{$('sheet').hidden=true};
 $('sheetGo').onclick=()=>{if(pickStage<0)return;$('smap').hidden=true;startDungeon(`${curSeason}:${pickStage}`)};
@@ -639,25 +730,25 @@ let asking=null;
 function openAsk(o){asking=o;$('askGo').textContent='挑戦する';$('ask').hidden=false;$('askGo').focus()}
 $('askNo').onclick=()=>{$('ask').hidden=true;asking=null};
 $('ask').onclick=e=>{if(e.target===$('ask'))$('askNo').onclick()};
-$('askGo').onclick=()=>{$('askT').textContent='このステージは準備中です';$('askP').textContent='もうしばらくお待ちください。';$('askGo').textContent='OK';$('askGo').onclick=()=>{$('askNo').onclick();$('askGo').onclick=goAsk}};
+$('askGo').onclick=()=>{const o=asking;$('ask').hidden=true;asking=null;if(!o)return;$('dmap').hidden=true;if(o.id==='week')startDungeon('week:'+new Date().getDay());else startDungeon('zod:'+nowSign().i)};
 const goAsk=$('askGo').onclick;
 $('isles').onclick=e=>{const b=e.target.closest('.isle');if(!b)return;const o=ISLES.find(x=>x.id===b.dataset.id);
   if(!isleOpen(o)){$('mapMsg').textContent=o.need;return}
   if(o.id==='polaris'){$('dmap').hidden=true;startDungeon();return}
   if(o.id==='week'){const w=WEEK[new Date().getDay()];$('askIcon').innerHTML=`<i style="background:radial-gradient(circle at 35% 30%,#fff8,${w[3]} 45%,${w[3]})"></i>`;
-    $('askT').textContent=`今日は${w[2]}のステージです。挑戦しますか？`;$('askP').textContent=`${w[0]}曜日・${w[1]}。3分間で${w[2]}のオーブのかけらを集めよう。`;openAsk(o);return}
+    $('askT').textContent=`今日は${w[2]}のステージです。挑戦しますか？`;$('askP').textContent=`${w[0]}曜日・${w[1]}。3分間、${w[2]}のブロックを割ってオーブのかけらを集めよう。`;openAsk(o);return}
   if(o.id==='zodiac'){const z=nowSign(),k=Object.keys(ITEMS).find(k=>ITEMS[k][4]===z.i);let u='';try{u=badge(k,3).toDataURL()}catch(err){}bk=0;
-    $('askIcon').innerHTML=`<img alt="" src="${u}">`;$('askT').textContent=`いまは${z.name}のステージです。挑戦しますか？`;$('askP').textContent=`${z.from}〜${z.to}の期間だけ遊べます。`;openAsk(o);return}
+    $('askIcon').innerHTML=`<img alt="" src="${u}">`;$('askT').textContent=`いまは${z.name}のステージです。挑戦しますか？`;$('askP').textContent=`${z.from}〜${z.to}の期間だけ遊べます。クリアすると、まれに${z.name}が手に入ります。`;openAsk(o);return}
   if(SEAS[o.id]){openSeason(o.id);return}
   $('mapMsg').textContent=`${o.name}は準備中です`};
 $('dif0').onclick=()=>startLoop(0);$('dif1').onclick=()=>startLoop(1);
-$('toTitle').onclick=()=>{if(S.dun){S=null;resume();return}if(S.mode==='over')newGame(S.chaos);else S.resumable=1;setMode('title')};
+$('toTitle').onclick=()=>{if(S.dun){const se=S.dun.season;S=null;resume();if(se)openSeason(se);else openMap();return}if(S.mode==='over')newGame(S.chaos);else S.resumable=1;setMode('title')};
 let setFrom='title';
 function openSet(){setFrom=S.mode;$('title').hidden=true;$('panel').hidden=true;$('settings').hidden=false;$('settings').scrollTop=0}
 $('openSet').onclick=openSet;$('toSet').onclick=openSet;
 $('back').onclick=()=>setMode(setFrom);
 for(const b of document.querySelectorAll('.menu[aria-disabled=true]'))b.onclick=e=>e.preventDefault();
-const busy=()=>!$('gacha').hidden||!$('imp').hidden||!$('smap').hidden||!$('dmap').hidden||!$('dif').hidden||!$('panel').hidden||!$('title').hidden||!$('settings').hidden||!$('icons').hidden||!$('howto').hidden||!$('tut').hidden;
+const busy=()=>!$('col').hidden||!$('gacha').hidden||!$('imp').hidden||!$('smap').hidden||!$('dmap').hidden||!$('dif').hidden||!$('panel').hidden||!$('title').hidden||!$('settings').hidden||!$('icons').hidden||!$('howto').hidden||!$('tut').hidden;
 // ---- 遊び方スライド
 {
   const B=['#ff3b3b','#2f7bff','#ffd400','#22c55e','#c38bff','#ff5fb4','#ff8a1f'];
@@ -722,7 +813,8 @@ function importLink(){const q=new URLSearchParams(location.search).get('d');
      opt.owned=arr(o.owned).filter(x=>ICONS.some(i=>i[0]===x));opt.dunClear=arr(o.dunClear);opt.seen=arr(o.seen);
      if(v.b)for(const m of ['A','X'])if(v.b[m])for(const k of ['depth','score'])bests[m][k]=Math.max(0,+v.b[m][k]||0);
      const w=v.w&&typeof v.w==='object'?v.w:{},nw=WAL0();nw.coin=Math.max(0,Math.floor(+w.coin||0));nw.light=Math.max(0,+w.light||0);nw.gift=w.gift?1:0;
-     if(Array.isArray(w.frag))nw.frag=nw.frag.map((_,i)=>Math.max(0,+w.frag[i]||0));
+     if(Array.isArray(w.frag))nw.frag=nw.frag.map((_,i)=>Math.max(0,+w.frag[i]||0));if(Array.isArray(w.orb))nw.orb=nw.orb.map((_,i)=>Math.max(0,Math.floor(+w.orb[i]||0)));
+     if(w.eq&&typeof w.eq==='object')for(const id in w.eq)if(CATI[id]&&Array.isArray(w.eq[id])&&w.eq[id].length===CATI[id].n)nw.eq[id]=w.eq[id].map(x=>Number.isInteger(x)&&x>=0&&x<7?x:-1);
      if(w.col&&typeof w.col==='object')for(const id in w.col)if(CATI[id]){const c=w.col[id];nw.col[id]={lv:clamp(Math.floor(+c.lv||1),1,MAXLV),exp:Math.max(0,+c.exp||0)}}
      nw.main=CATI[w.main]&&nw.col[w.main]?w.main:'';wal=nw;
      store('bk-opt',opt);store('bk-best4',bests);saveWal();took()};
@@ -754,15 +846,15 @@ const SEASON_JA={winter:'冬',spring:'春',summer:'夏',autumn:'秋'},SLOW={wint
 const RARE=n=>n<=4?1:n<=7?2:n<=11?3:n<=16?4:5;
 // ---- ガチャ：1回300,000枚。★は星の数で決まる。ダブりは経験値、Lv99のダブりは30,000枚
 const COST=300000,ZID={Ari:'aries',Tau:'taurus',Gem:'gemini',Cnc:'cancer',Leo:'leo',Vir:'virgo',Lib:'libra',Sco:'scorpio',Sgr:'sagittarius',Cap:'capricorn',Aqr:'aquarius',Psc:'pisces'};
-const GT=[['r1',30],['r2',22],['r3',15],['r4',8],['r5',2],['zod',3],['frag',18],['light',2]],HI=['r3','r4','r5','zod','light'];
+const GT=[['r1',30],['r2',22],['r3',15],['r4',8],['r5',2],['zod',3],['frag',20]],HI=['r3','r4','r5','zod'];
 const POOL={r1:[],r2:[],r3:[],r4:[],r5:[],zod:[]};for(const c of CAT)(c.g==='zodiac'?POOL.zod:POOL['r'+RARE(c.n)]).push(c.id);
 const DUPX={r1:100,r2:200,r3:400,r4:800,r5:1600,zod:1000},RANK={light:8,r5:7,zod:6,r4:5,r3:4,r2:3,frag:2,r1:1};
 const RC={r1:'#ffffff',r2:'#d98a4e',r3:'#c9d3e0',r4:'#ffd23f',r5:'#e8f4ff',zod:'#ff9ad9',frag:'#4fa3ff',light:'#ffffff'};
 const RNAME={r1:'★',r2:'★★',r3:'★★★',r4:'★★★★',r5:'★★★★★',zod:'12星座',frag:'オーブのかけら',light:'光のオーブ'};
 function roll(hi){const t=GT.filter(x=>!hi||HI.includes(x[0]));let q=rnd(t.reduce((a,x)=>a+x[1],0));const k=(t.find(x=>(q-=x[1])<0)||t[0])[0];
-  if(k==='frag')return {k,c:ri(7),n:3};if(k==='light')return {k};const L=POOL[k];return {k,id:L[ri(L.length)]}}
+  if(k==='frag')return {k,c:ri(7),n:3};const L=POOL[k];if(k==='zod'){let s=rnd(L.reduce((a,id)=>a+1/CATI[id].n**2,0));return {k,id:L.find(id=>(s-=1/CATI[id].n**2)<0)||L[0]}}return {k,id:L[ri(L.length)]}}
 function grant(r){
-  if(r.k==='frag'){wal.frag[r.c]+=r.n;return}
+  if(r.k==='frag'){addFrag(r.c,r.n);return}
   if(r.k==='light'){wal.light++;return}
   const o=wal.col[r.id];
   if(!o){wal.col[r.id]={lv:1,exp:0};r.nw=1;if(!wal.main)wal.main=r.id;if(ZID[r.id]){opt.owned=[...new Set([...(opt.owned||[]),ZID[r.id]])];store('bk-opt',opt)}return}
@@ -771,11 +863,11 @@ function grant(r){
 function pull(n){if(wal.coin<n*COST)return null;wal.coin-=n*COST;const res=[];for(let i=0;i<n;i++)res.push(roll(false));
   if(n===10&&!res.some(r=>HI.includes(r.k)))res[9]=roll(true);
   for(const r of res)grant(r);saveWal();return res}
-function paintCoin(){const v=wal.coin.toLocaleString();$('walv').textContent=v;$('gCoin').textContent=v}
+function paintCoin(){const v=wal.coin.toLocaleString();$('walv').textContent=v;$('gCoin').textContent=v;$('colSub').textContent=`${Object.keys(wal.col).length} / 88`}
 function paintG(){paintCoin();$('g1').disabled=wal.coin<COST;$('g10').disabled=wal.coin<COST*10;
   $('gNote').textContent=wal.coin<COST?`あと ${(COST-wal.coin).toLocaleString()}枚で1回引けます`:'';
   for(const b of $('gv').children)b.setAttribute('aria-pressed',+b.dataset.v===opt.gv)}
-$('rates').innerHTML=GT.map(([k,w])=>`<span>${k==='frag'?'オーブのかけら ×3':k==='light'?'光のオーブ':RNAME[k]+(k==='zod'?'':'の星座')}${k==='light'?'':`（${k==='frag'?'7色':POOL[k].length+'種'}）`}</span><b>${w}%</b>`).join('')+'<small>同じ★の中では、どの星座も同じ確率です。10連は★3以上（12星座・光のオーブを含む）が1つ確定。</small>';
+$('rates').innerHTML=GT.map(([k,w])=>`<span>${k==='frag'?'オーブのかけら ×3':k==='light'?'光のオーブ':RNAME[k]+(k==='zod'?'':'の星座')}${k==='light'?'':`（${k==='frag'?'7色':POOL[k].length+'種'}）`}</span><b>${w}%</b>`).join('')+'<small>同じ★の中では、どの星座も同じ確率です。12星座は星が多いほど出にくくなります（いて座・うお座はとてもまれ）。10連は★3以上（12星座を含む）が1つ確定。</small>';
 function orbSVG(col,frag){return frag?`<g fill="${col}" stroke="#fff" stroke-width="2"><path d="M-30 8l14-26 14 18-8 22z"/><path d="M4-16l26-8-4 28-18 2z"/><path d="M-10 22l18-4 6 20-22 2z" opacity=".8"/></g>`:`<defs><radialGradient id="lo" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ffe8ff"/><stop offset="1" stop-color="#c9a7ff"/></radialGradient></defs><circle r="44" fill="#fff" opacity=".12"/><circle r="32" fill="url(#lo)"/><circle r="32" fill="none" stroke="#fff" stroke-width="2"/>`}
 function cardHTML(r){
   const c=r.id&&CATI[r.id],col=RC[r.k];
@@ -821,79 +913,205 @@ $('gv').onclick=e=>{const b=e.target.closest('button');if(!b)return;opt.gv=+b.da
 $('gRate').onclick=()=>{$('rates').hidden=!$('rates').hidden};
 $('gachaBtn').onclick=()=>{wake();if(S&&!S.dun&&S.mode==='title')save();paintG();$('title').hidden=true;$('gacha').hidden=false;$('gMain').scrollTop=0};
 $('gBack').onclick=()=>{gClear();$('gRes').hidden=true;$('gMain').style.visibility='';$('gacha').hidden=true;$('title').hidden=false;paintCoin()};
+
+// ---- コレクション：88星座。星1つ1つがオーブの穴。全部うめると星座の効能、全部同じ色ならその色の効果も
+const EFF=['フィーバーゲージのたまり方','球の速さ（遅く）','バーの長さ','壁の速さ（遅く）','アイテムの出やすさ','もらえるコイン','爆弾の出やすさ'];
+const CTABS=[['all','すべて'],['zodiac','12星座'],['spring','春'],['summer','夏'],['autumn','秋'],['winter','冬'],['north','北の空'],['south','南の空']];
+let ctab='all',cid='',cslot=-1;
+const eqOf=id=>{const n=CATI[id].n;let e=wal.eq[id];if(!Array.isArray(e)||e.length!==n)e=wal.eq[id]=Array(n).fill(-1);return e};
+const OCOL=c=>WEEK[c][3];
+function figEq(c,eq,{slots=false,glow=false,size=100}={}){const xs=c.s.map(p=>p[0]),ys=c.s.map(p=>p[1]),cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2,T=p=>[((p[0]-cx)*size*.9).toFixed(1),((p[1]-cy)*size*.9).toFixed(1)];
+  let o=glow?'<defs><filter id="gl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="2.2"/></filter></defs>':'';
+  o+=c.l.map(([a,b])=>`<line x1="${T(c.s[a])[0]}" y1="${T(c.s[a])[1]}" x2="${T(c.s[b])[0]}" y2="${T(c.s[b])[1]}" stroke="#c9b6ec" stroke-width="${glow?.5:size/90}" stroke-linecap="round" opacity="${glow?.35:.6}"/>`).join('');
+  o+=c.s.map((p,i)=>{const [x,y]=T(p),col=eq&&eq[i]>=0?OCOL(eq[i]):'#ffffff',r=Math.max(1.6,3.6-p[2]*.45)*size/100;
+    if(glow)return `<g class="tw" style="animation-delay:-${(i*.73)%3}s"><circle cx="${x}" cy="${y}" r="${(r*2.6).toFixed(2)}" fill="${col}" opacity=".55" filter="url(#gl)"/><circle cx="${x}" cy="${y}" r="${(r*.9).toFixed(2)}" fill="#fff"/><circle cx="${x}" cy="${y}" r="${(r*1.4).toFixed(2)}" fill="${col}" opacity=".6"/></g>`;
+    if(slots)return `<g class="slot" data-i="${i}" role="button" tabindex="0" aria-label="星${i+1}：${eq[i]>=0?WEEK[eq[i]][2]+'のオーブ':'空き'}"><circle cx="${x}" cy="${y}" r="7" fill="transparent"/>${eq[i]>=0?`<circle cx="${x}" cy="${y}" r="5.2" fill="${col}" opacity=".35"/>`:`<circle cx="${x}" cy="${y}" r="4.6" fill="none" stroke="#ffffff55" stroke-width=".6" stroke-dasharray="1.2 1.2"/>`}<circle cx="${x}" cy="${y}" r="${Math.max(2.2,r).toFixed(2)}" fill="${col}"/></g>`;
+    return `<circle cx="${x}" cy="${y}" r="${r.toFixed(2)}" fill="${col}"/>`}).join('');
+  return o}
+function orbsHTML(){return WEEK.map((w,c)=>`<span><i style="background:${w[3]};color:${w[3]}"></i>×${wal.orb[c]}<small>かけら${wal.frag[c]}/10</small></span>`).join('')}
+function paintCol(){
+  const own=Object.keys(wal.col).length;$('colCount').textContent=`${own} / 88`;
+  $('ctabs').innerHTML=CTABS.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===ctab}">${n}</button>`).join('');
+  $('corbs').innerHTML=orbsHTML();
+  const L=CAT.filter(c=>ctab==='all'||c.g===ctab).sort((a,b)=>(a.g==='zodiac')-(b.g==='zodiac')||a.n-b.n);
+  $('cgrid').innerHTML=(ctab==='all'?[...CAT].sort((a,b)=>(b.g==='zodiac')-(a.g==='zodiac')||a.n-b.n):L).map(c=>{const o=wal.col[c.id];
+    if(!o)return `<button class="ccard no" disabled aria-label="まだ持っていない星座"><svg viewBox="-55 -55 110 110" aria-hidden="true"><text x="0" y="12" font-size="34" font-weight="900" fill="#3a2a6a" text-anchor="middle">?</text></svg><b>？？？</b><small>${c.g==='zodiac'?'12星座':'★'.repeat(RARE(c.n))}</small></button>`;
+    const e=eqOf(c.id),m=wal.main===c.id;
+    return `<button class="ccard${m?' main':''}" data-id="${c.id}">${m?'<span class="mk">メイン</span>':''}<svg viewBox="-55 -55 110 110" aria-hidden="true">${figEq(c,e)}</svg><b>${c.ja}</b><small>Lv${o.lv}・${e.filter(x=>x>=0).length}/${c.n}</small></button>`}).join('');
+}
+function effHTML(c){const e=eqOf(c.id),f=e.filter(x=>x>=0).length,full=f===c.n,same=full&&e.every(x=>x===e[0]);
+  return `<p>オーブ：<b>${f} / ${c.n}</b></p>`+
+    `<p class="${full?'':'off'}">星座の効能：${full?'<b>使える！</b>（効能の中身は準備中）':'星を全部オーブでうめると使えます'}</p>`+
+    `<p class="${same?'':'off'}">${same?`${WEEK[e[0]][2]}のオーブの効果：${EFF[e[0]]} <b>${e[0]===1||e[0]===3?'−':'＋'}${(c.n*.5).toFixed(1)}%</b>`:'全部同じ色でうめると、その色の効果が付きます'}</p>`+
+    `<p class="off">効果が出るのは、メインにした星座だけです。</p>`}
+function paintDet(){const c=CATI[cid],o=wal.col[cid],e=eqOf(cid);
+  $('cName').textContent=c.ja;$('cfig').innerHTML=figEq(c,e,{slots:true});$('corbs2').innerHTML=orbsHTML();
+  $('cRank').textContent=c.g==='zodiac'?'12星座':'★'.repeat(RARE(c.n));$('cLv').textContent=`Lv ${o.lv}${o.lv>=MAXLV?'（最大）':''}`;
+  const nd=need(o.lv);$('cExp').style.width=o.lv>=MAXLV?'100%':Math.min(100,o.exp/nd*100)+'%';$('cExpT').textContent=o.lv>=MAXLV?'':`次のレベルまで ${Math.max(0,nd-o.exp)}`;
+  $('cEff').innerHTML=effHTML(c);const m=wal.main===cid;$('cMain').disabled=m;$('cMain').textContent=m?'メインの星座です':'メインにする'}
+function openPick(i){cslot=i;const e=eqOf(cid),cur=e[i],empty=e.filter(x=>x<0).length;
+  $('cpT').textContent=`星${i+1}にはめるオーブ`;
+  $('cpList').innerHTML=WEEK.map((w,c)=>`<div class="cprow"><i style="background:${w[3]}"></i><span>${w[2]}（${EFF[c]}）×${wal.orb[c]}</span><button data-c="${c}" data-m="1" class="go" ${wal.orb[c]>0&&cur!==c?'':'disabled'}>はめる</button><button data-c="${c}" data-m="all" ${wal.orb[c]>0&&empty>0?'':'disabled'} aria-label="空いている星を${w[2]}でうめる">空きを全部</button></div>`).join('')+
+    (cur>=0?`<div class="cprow"><span>今は${WEEK[cur][2]}のオーブ</span><button data-m="off">外す</button><button data-m="alloff">全部外す</button></div>`:e.some(x=>x>=0)?`<div class="cprow"><span></span><button data-m="alloff">全部外す</button></div>`:'');
+  $('cpick').hidden=false}
+$('cpList').onclick=ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const e=eqOf(cid),m=b.dataset.m,c=+b.dataset.c;
+  if(m==='1'){if(e[cslot]>=0)wal.orb[e[cslot]]++;e[cslot]=c;wal.orb[c]--}
+  else if(m==='all'){for(let i=0;i<e.length&&wal.orb[c]>0;i++)if(e[i]<0){e[i]=c;wal.orb[c]--}}
+  else if(m==='off'){if(e[cslot]>=0){wal.orb[e[cslot]]++;e[cslot]=-1}}
+  else if(m==='alloff'){for(let i=0;i<e.length;i++)if(e[i]>=0){wal.orb[e[i]]++;e[i]=-1}}
+  saveWal();$('cpick').hidden=true;paintDet();tone(880,.08,.06,'triangle',1320)};
+$('cpX').onclick=()=>{$('cpick').hidden=true};
+$('cpick').onclick=ev=>{if(ev.target===$('cpick'))$('cpick').hidden=true};
+$('cfig').onclick=ev=>{const sv=$('cfig'),m=sv.getScreenCTM();if(!m)return;const p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(m.inverse());let best=-1,bd=81; // 近い星を選ぶ（星が密集していても押し分けられる）
+  for(const s of sv.querySelectorAll('.slot')){const c=s.querySelector('circle:last-child'),dx=+c.getAttribute('cx')-p.x,dy=+c.getAttribute('cy')-p.y,d=dx*dx+dy*dy;if(d<bd){bd=d;best=+s.dataset.i}}
+  if(best>=0)openPick(best)};
+$('cfig').onkeydown=ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.closest('.slot')){ev.preventDefault();openPick(+ev.target.closest('.slot').dataset.i)}};
+$('ctabs').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;ctab=b.dataset.k;paintCol();$('cgrid').scrollTop=0};
+$('cgrid').onclick=ev=>{const b=ev.target.closest('.ccard[data-id]');if(!b)return;cid=b.dataset.id;paintDet();$('cdet').hidden=false;$('cdet').querySelector('.cbody').scrollTop=0};
+$('cdetBack').onclick=()=>{$('cdet').hidden=true;paintCol()};
+$('cMain').onclick=()=>{wal.main=cid;saveWal();paintDet();tone(660,.2,.08,'triangle',1320)};
+$('cView').onclick=()=>{const c=CATI[cid];$('cviewSvg').innerHTML=figEq(c,eqOf(cid),{glow:true});$('cviewName').textContent=c.ja;$('cview').className='';$('cview').hidden=false};
+$('cview').onclick=ev=>{if(ev.target.closest('#cviewX')){$('cview').hidden=true;return}$('cview').classList.toggle('bare')};
+$('colBtn').onclick=()=>{wake();if(S&&!S.dun&&S.mode==='title')save();paintCol();$('title').hidden=true;$('col').hidden=false;$('cdet').hidden=true;$('cgrid').scrollTop=0};
+$('colBack').onclick=()=>{$('col').hidden=true;$('title').hidden=false;setMode('title')};
 // 北極星をクリア済みの人にも、ガチャ1回分のプレゼント（1度だけ）
 importLink();
 if(!wal.gift&&(opt.dunClear||[]).includes('polaris')){wal.gift=1;wal.coin+=COST;saveWal()}
 // コイン：取ると増える。ダンジョンの初挑戦（hold）はクリアしたときにまとめてもらえる
-function earn(n,x,y){if(S.prac)return;S.coin=(S.coin||0)+n;if(!S.hold){wal.coin+=n;walDirty=1}if(x!=null&&fly.length<40)fly.push({x0:x,y0:y,t:0})}
+function earn(n,x,y){if(S.prac)return;n=Math.round(n*(1+orbB(5)));S.coin=(S.coin||0)+n;if(!S.hold){wal.coin+=n;walDirty=1}if(x!=null&&fly.length<40)fly.push({x0:x,y0:y,t:0})}
 const FCSTEP=20,FCMAX=5,feverCoin=n=>10*Math.min(1+Math.floor(n/FCSTEP),FCMAX);
 const rwTxt=()=>{const r=S.dun&&S.dun.reward;if(!r)return '';return `\nコイン ＋${(r.run+r.rw).toLocaleString()}枚（クリア報酬 ${r.rw.toLocaleString()}をふくむ）`+(r.gift?`\nガチャ1回分（${r.gift.toLocaleString()}枚）のプレゼント！`:'')};
 // ステージの中身を作る（北極星はチュートリアル）
-function stageDef(key){
-  if(key==='polaris')return {key,name:'北極星',tut:1,goal:15,slow:.7,stars:[{x:W/2,y:104,m:0}],lines:[]};
-  const [se,i]=key.split(':'),c=SEAS[se][+i],xs=c.s.map(p=>p[0]),ys=c.s.map(p=>p[1]);
+// 難しさはステージ番号で決まる（季節は関係なし）。レベル＝ステージ内のループ（道中→ボス→ご褒美で1周）
+const STAGE_SLOW=i=>.74+i*.03;
+const GIM=['arrow','shield','fade','move','meteor','iron'],GJA={arrow:'矢',shield:'星の盾',fade:'消灯',move:'移動',meteor:'隕石',iron:'鉄の星'};
+const WAYS=['order','fever','white'],WJA={order:'線でつながった順に灯そう',fever:'フィーバー中の球でしか灯らない',white:'白い球でしか灯らない'};
+const DROP=[[15,8,4,2,1],[25,14,7,3,2],[40,20,10,5,3]];
+const ZODI=['Ari','Tau','Gem','Cnc','Leo','Vir','Lib','Sco','Sgr','Cap','Aqr','Psc'],WCOL=[6,4,0,1,3,2,5];
+function fitStars(c){const xs=c.s.map(p=>p[0]),ys=c.s.map(p=>p[1]);
   const sx=Math.max(...xs)-Math.min(...xs)||1,sy=Math.max(...ys)-Math.min(...ys)||1,k=Math.min(240/sx,120/sy),cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2;
   const st=c.s.map(p=>({x:W/2+(p[0]-cx)*k,y:108+(p[1]-cy)*k,m:p[2]}));
   for(let it=0;it<40;it++)for(const a of st)for(const b of st){if(a===b)continue;const dx=b.x-a.x,dy=b.y-a.y,dd=Math.hypot(dx,dy)||1;if(dd<30){const f=(30-dd)/2;a.x-=dx/dd*f;a.y-=dy/dd*f;b.x+=dx/dd*f;b.y+=dy/dd*f}}
-  for(const a of st){a.x=clamp(a.x,24,W-24);a.y=clamp(a.y,44,190)}
-  return {key,name:c.ja,season:se,idx:+i,goal:15+5*(+i),slow:SLOW[se],stars:st,lines:c.l};
+  for(const a of st){a.x=clamp(a.x,24,W-24);a.y=clamp(a.y,44,190);a.bx=a.x;a.by=a.y}
+  return {stars:st,lines:c.l}}
+function stageDef(key){
+  if(key==='polaris')return {key,name:'北極星',tut:1,goal:15,slow:.7,stars:[{x:W/2,y:104,bx:W/2,by:104,m:0}],lines:[],rounds:3,gimOrder:['arrow'],base:1};
+  const [t,a]=key.split(':');
+  if(t==='week'){const d=+a,w=WEEK[d];return {key,name:`${w[2]}の惑星`,week:d,col:WCOL[d],time:180,slow:.8,stars:[],lines:[]}}
+  if(t==='zod'){const i=+a,c=CATI[ZODI[i]];return {key,name:c.ja,zod:i,cid:c.id,goal:30,slow:.8,...fitStars(c),rounds:Math.max(1,Math.round(25/c.n)),gimOrder:GIM,base:1}}
+  const se=t,i=+a,c=SEAS[se][i],r=i%GIM.length;
+  return {key,name:c.ja,season:se,idx:i,cid:c.id,goal:15+5*i,slow:STAGE_SLOW(i),...fitStars(c),rounds:3,gimOrder:[...GIM.slice(r),...GIM.slice(0,r)],base:i<3?1:i<6?2:3,way:WAYS[i%3]};
 }
 const inDun=()=>!!(S&&S.dun),ph=()=>S&&S.dun?S.dun.ph:'';
+const dDepth=()=>S.dun?S.depth-(S.dun.d0||0):S.depth;
 let guideT=0;
 function guide(t,sec=3.2){$('guide').textContent=t;$('guide').hidden=true;void $('guide').offsetWidth;$('guide').hidden=false;clearTimeout(guideT);guideT=setTimeout(()=>$('guide').hidden=true,sec*1000)}
+// レベルごとの中身：レベル1〜3は速さが同じでギミックと灯す星が増える。4以降は1周ごとに1割速く
+function lapSetup(){const d=S.dun,lv=d.lv;
+  if(d.week!=null){d.gims=[];d.fr=[1];d.speed=1;return}
+  if(d.tut){d.gims=['arrow'];d.fr=[1,1,1];d.speed=1;return}
+  const k=Math.min(d.base+(lv>=2?1:0)+(lv>=3?1:0),GIM.length);d.gims=d.gimOrder.slice(0,k);
+  d.fr=d.zod!=null?[1]:lv===1?[1/3,2/3,1]:lv===2?[2/3,1,1]:[1,1,1];
+  d.speed=lv>3?1.1**(lv-3):1}
+const act=g=>{const d=S.dun;if(!d||d.ph!=='boss')return false;const gs=d.round===0&&!d.tut?d.gims.slice(0,-1):d.gims;return gs.includes(g)};
+function roundStart(){const d=S.dun,n=d.stars.length,f=d.fr[Math.min(d.round,d.fr.length-1)],m=Math.max(1,Math.ceil(n*f-1e-9));
+  const pick=[...Array(n).keys()].sort(()=>Math.random()-.5).slice(0,m);
+  d.tg=d.stars.map((_,i)=>pick.includes(i)?1:0);d.on=d.stars.map(()=>0);d.hp=d.stars.map(()=>act('iron')?2:1);d.litT=d.stars.map(()=>0);
+  d.wayNow=d.season&&d.round===d.rounds-1&&(d.idx>=1||d.lv>=2)?d.way:'';
+  d.seq=[];d.next=0;
+  if(d.wayNow==='order'){const adj=d.stars.map(()=>[]);for(const [a,b] of d.lines){adj[a].push(b);adj[b].push(a)}const seen=new Set(),walk=[];
+    const go=i=>{if(seen.has(i))return;seen.add(i);walk.push(i);for(const j of adj[i])go(j)};go(d.lines.length?d.lines[0][0]:0);for(let i=0;i<n;i++)go(i);
+    d.seq=walk.filter(i=>d.tg[i])}
+  const gs=GIM.filter(act).map(g=>GJA[g]);
+  return gs}
 function startDungeon(key='polaris'){
   wake();if(S&&!S.dun&&S.mode==='title')save();
-  const run=()=>{const def=stageDef(key);S=null;newGame(0);S.hold=isCleared(key)?0:1;S.dun={...def,ph:'road',bt:0,round:0,on:def.stars.map(()=>0),cd:0,arrow:null,arrowDone:0,nextArrow:7,bonusT:0,stun:0};S.resumable=0;setMode('play');guide(`ダンジョン：${def.name}　${def.goal}段進むとボスが現れます`)};
+  const run=()=>{const def=stageDef(key);S=null;newGame(0);S.hold=def.week!=null||isCleared(key)?0:1;S.loop=isCleared(key)&&def.week==null&&!def.tut;
+    S.dun={...def,ph:def.week!=null?'week':'road',lv:1,d0:0,goalBase:def.goal,bt:0,round:0,on:def.stars.map(()=>0),tg:def.stars.map(()=>1),hp:def.stars.map(()=>1),litT:def.stars.map(()=>0),cd:0,arrow:null,arrowDone:0,nextArrow:7,bonusT:0,stun:0,rocks:[],shT:0,rkT:0,frag:0};
+    lapSetup();S.resumable=0;setMode('play');
+    guide(def.week!=null?`${def.name}：3分間、${WEEK[def.week][2]}のブロックからかけらを集めよう`:`ダンジョン：${def.name}　${def.goal}段進むとボスが現れます`)};
   if(!opt.tutDone)openTut(run);else run();
 }
 function bossStart(){
-  const d=S.dun;d.ph='boss';d.bt=0;
+  const d=S.dun;d.ph='boss';d.bt=0;d.round=0;d.nextArrow=7;d.rocks=[];d.shT=4;d.rkT=3;
+  for(const st of d.stars){st.x=st.bx;st.y=st.by}
   const rm=b=>{grid[b.r*COLS+b.c]=undefined;S.blocks.splice(S.blocks.indexOf(b),1);parts.push({x:bx(b)+bw/2,y:by(b)+bh/2,vx:rnd(80)-40,vy:-rnd(60),a:rnd(6),s:3,t:1,c:'#fff6d6'})};
   if(d.tut)for(const b of S.blocks.filter(b=>b.c>=6&&b.c<=10))rm(b); // 北極星までの道を開ける
   else{for(const b of S.blocks.filter(b=>b.t!=='s'&&Math.random()<.35))rm(b); // 星座の登場で壁が少し崩れる
     for(const b of S.blocks.filter(b=>d.stars.some(st=>Math.abs(bx(b)+bw/2-st.x)<18&&Math.abs(by(b)+bh/2-st.y)<14)))rm(b)}
+  const gs=roundStart();
   for(const st of d.stars)rings.push({x:st.x,y:st.y,t:1,z:1.4,c:'#fff6d6'});shake=.6;tone(330,.6,.12,'triangle',990);
-  guide(d.tut?'北極星が現れた！　真ん中の道を通して、星に当てよう':`${d.name}が現れた！　星を全部灯そう（3周）`,4);
+  guide(d.tut?'北極星が現れた！　真ん中の道を通して、星に当てよう':`${d.name}が現れた！　光っている星を灯そう（${d.rounds}周）`+(gs.length?`　ギミック：${gs.join('・')}`:''),4);
 }
 function bossWin(){
-  const d=S.dun;d.ph='bonus';d.bonusT=15;S.lines=[];
-  const c0=d.stars[0];for(let i=0;i<30;i++){const a=rnd(Math.PI*2),st=d.stars[i%d.stars.length];S.balls.push({x:st.x,y:st.y,dx:Math.cos(a),dy:Math.sin(a),idle:0,g:1})}
+  const d=S.dun;d.ph='bonus';d.bonusT=15;S.lines=[];d.rocks=[];d.arrow=null;
+  for(let i=0;i<30;i++){const a=rnd(Math.PI*2),st=d.stars[i%d.stars.length];S.balls.push({x:st.x,y:st.y,dx:Math.cos(a),dy:Math.sin(a),idle:0,g:1})}
   S.fever=15;S.gauge=0;freeze=calm?0:.15;shake=1;
   for(const st of d.stars)for(let i=0;i<2;i++)rings.push({x:st.x,y:st.y,t:1-i*.2,z:2.2,c:'#ffd23f'});
   pops.push({x:W/2,y:H*.6,t:1.8,s:`${d.name}が灯った！`,z:d.name.length>5?24:30});tone(523,.8,.14,'triangle',1568);
   guide('ボーナスタイム！　15秒間、思いきり掘り進もう',3.5);
 }
+// 1周（道中→ボス→ご褒美）が終わった：報酬と星座の抽選。初めてのステージはここで終わり、クリア済みなら次のレベルへ
+function lapEnd(){
+  const d=S.dun,first=!isCleared(d.key),rw=first?30000:10000;let gift=0;
+  if(d.key==='polaris'&&!wal.gift){gift=COST;wal.gift=1}
+  if(S.hold)wal.coin+=S.coin;wal.coin+=rw+gift;S.coin+=rw;S.hold=0;
+  let got=null;if(d.cid){const c=CATI[d.cid],p=d.zod!=null?.10*16/c.n**2:DROP[Math.min(d.lv,3)-1][RARE(c.n)-1]/100;
+    if(Math.random()<p){got={k:d.zod!=null?'zod':'r'+RARE(c.n),id:d.cid};grant(got)}}
+  d.reward={run:S.coin-rw,rw,gift,got};saveWal();
+  opt.dunClear=[...new Set([...(opt.dunClear||[]),d.key])];store('bk-opt',opt);
+  if(!S.loop){d.ph='clear';setMode('clear');return}
+  d.lv++;lapSetup();d.ph='road';d.d0=S.depth;d.goal=S.depth+d.goalBase;d.round=0;d.arrow=null;d.rocks=[];d.on=d.stars.map(()=>0);d.tg=d.stars.map(()=>1);
+  for(const st of d.stars){st.x=st.bx;st.y=st.by}
+  pops.push({x:W/2,y:H*.55,t:2,s:`レベル${d.lv}！`,z:34});tone(523,.5,.12,'triangle',1047);
+  guide((d.lv>3?'壁と球が速くなった！':'ギミックが増えた！')+(got?`　${CATI[got.id].ja}を手に入れた！`:'')+`　コイン ＋${rw.toLocaleString()}`,4);
+}
+function gainFrag(c){const o=wal.orb[c];addFrag(c,1);S.dun.frag++;if(wal.orb[c]>o)pops.push({x:W/2,y:H*.5,t:1.6,s:`${WEEK[c][2]}のオーブが完成！`,z:22})}
 function bossUpdate(dt){
   const d=S.dun;d.bt+=dt;d.cd=Math.max(0,d.cd-dt);d.stun=Math.max(0,d.stun-dt);
+  if(d.ph==='week'){d.time-=dt;if(d.time<=0){d.time=0;d.ph='clear';wal.coin+=10000;S.coin+=10000;d.reward={run:S.coin-10000,rw:10000,gift:0};saveWal();setMode('clear')}return}
   if(d.ph==='road'&&S.depth>=d.goal)bossStart();
   if(d.ph==='boss'){
-    if(!d.arrow&&d.bt>d.nextArrow&&!(d.tut&&d.arrowDone)){d.arrow={x:clamp(S.px,30,W-30),t:3,y:-20};d.nextArrow=d.bt+14;if(!d.arrowDone)guide('上から矢が来る！　点線からバーをずらそう',3);tone(880,.12,.06,'square')}
+    if(act('arrow')&&!d.arrow&&d.bt>d.nextArrow&&!(d.tut&&d.arrowDone)){d.arrow={x:clamp(S.px,30,W-30),t:3,y:-20};d.nextArrow=d.bt+14;if(!d.arrowDone)guide('上から矢が来る！　点線からバーをずらそう',3);tone(880,.12,.06,'square')}
     if(d.arrow){const a=d.arrow;
       if(a.t>0){a.t-=dt}else{a.y+=300*dt;
         if(a.y>=PY-6&&a.y<=PY+PH+6&&Math.abs(a.x-S.px)<padW()/2+4){d.stun=1;d.arrow=null;d.arrowDone=1;shake=.5;tone(150,.3,.12,'sawtooth',60);guide('しびれた！　1秒動けない',1.6)}
         else if(a.y>H){d.arrow=null;if(!d.arrowDone)guide('よけた！　その調子',1.6);d.arrowDone=1}}}
+    if(act('move'))d.stars.forEach((st,i)=>{st.x=clamp(st.bx+Math.sin(d.bt*.6+i*1.7)*16,20,W-20);st.y=clamp(st.by+Math.cos(d.bt*.5+i*1.3)*9,40,196)});
+    if(act('fade'))d.stars.forEach((st,i)=>{if(d.on[i]&&(d.litT[i]-=dt)<=0){d.on[i]=0;d.hp[i]=act('iron')?2:1;rings.push({x:st.x,y:st.y,t:.6,z:.6,c:'#6d55a6'});if(d.wayNow==='order')d.next=Math.max(0,d.seq.findIndex(j=>!d.on[j]))}});
+    if(act('shield')&&(d.shT-=dt)<=0){d.shT=9;let add=0;
+      d.stars.forEach((st,i)=>{if(!d.tg[i]||d.on[i])return;const c0=Math.floor((st.x-OX)/BW),r0=Math.floor((st.y-top())/BH);
+        for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++){if(Math.max(Math.abs(dr),Math.abs(dc))!==2)continue;const c=c0+dc,r=r0+dr;if(c<0||c>=COLS||r<0||at(c,r))continue;S.blocks.push({c,r,hp:1,t:'n',k:ri(NC),lit:1});add++}});
+      if(add){index();tone(300,.2,.06,'triangle',600)}}
+    if(act('meteor')){if((d.rkT-=dt)<=0){d.rkT=4.5;d.rocks.push({x:20+rnd(W-40),y:-12,a:0})}}
+    for(const o of d.rocks){o.y+=170*dt;o.a+=dt*3;if(o.y>PY-8&&o.y<PY+PH+8&&Math.abs(o.x-S.px)<padW()/2+8){o.y=H+99;S.shrinkT=5;shake=.4;tone(120,.25,.12,'square',60);guide('隕石が当たった！　バーが縮んだ',1.6)}}
+    d.rocks=d.rocks.filter(o=>o.y<H+20);
   }
-  if(d.ph==='bonus'&&(d.bonusT-=dt)<=0){d.ph='clear';S.fever=0;{const first=!isCleared(d.key),rw=first?30000:10000;let gift=0;if(d.key==='polaris'&&!wal.gift){gift=COST;wal.gift=1}if(S.hold)wal.coin+=S.coin;wal.coin+=rw+gift;S.hold=0;d.reward={run:S.coin,rw,gift};saveWal()}opt.dunClear=[...new Set([...(opt.dunClear||[]),d.key])];store('bk-opt',opt);setMode('clear')}
+  if(d.ph==='bonus'&&(d.bonusT-=dt)<=0){S.fever=0;lapEnd()}
 }
-// 球が北極星に当たったら跳ね返して、光らせる
+// 球が星に当たったら跳ね返して、光らせる
 function hitStar(b){
   const d=S.dun;if(!d||d.ph!=='boss')return;
   d.stars.forEach((st,i)=>{
     const dx=b.x-st.x,dy=b.y-st.y,dd=Math.hypot(dx,dy),q=rad()+10;if(dd>=q||dd===0)return;
     const nx=dx/dd,ny=dy/dd,dot=b.dx*nx+b.dy*ny;if(dot<0){b.dx-=2*dot*nx;b.dy-=2*dot*ny}b.x=st.x+nx*q;b.y=st.y+ny*q;
-    if(d.on[i]||d.cd>0)return; // この周でもう灯した星は跳ね返るだけ
-    d.cd=.15;d.on[i]=1;rings.push({x:st.x,y:st.y,t:1,z:.8,c:'#fff6d6'});tone(660+d.round*220,.25,.1,'triangle');S.score+=300;
-    if(d.on.every(Boolean)){d.round++;
-      if(d.round>=ROUNDS)bossWin();else seal();}
+    if(!d.tg[i]||d.on[i]||d.cd>0)return; // 光っていない星・灯した星は跳ね返るだけ
+    if(d.wayNow==='fever'&&S.fever<=0||d.wayNow==='white'&&b.g||d.wayNow==='order'&&d.seq[d.next]!==i){d.cd=.15;tone(200,.08,.05,'square');rings.push({x:st.x,y:st.y,t:.5,z:.4,c:'#ff6b9a'});return}
+    d.cd=.15;if(--d.hp[i]>0){rings.push({x:st.x,y:st.y,t:.7,z:.5,c:'#c9d3e0'});tone(500,.12,.08,'triangle');return}
+    d.on[i]=1;d.litT[i]=10;if(d.wayNow==='order')d.next++;
+    rings.push({x:st.x,y:st.y,t:1,z:.8,c:'#fff6d6'});tone(660+Math.min(d.round,4)*180,.25,.1,'triangle');S.score+=300;
+    if(d.stars.every((_,j)=>!d.tg[j]||d.on[j])){d.round++;
+      if(d.round>=d.rounds)bossWin();else seal();}
   });
 }
 // 封印：周の区切りで球が白い1個に戻る（アイテムやフィーバーの効果はそのまま）
 function seal(){
-  const d=S.dun;d.on=d.stars.map(()=>0);
+  const d=S.dun;
   const keep=S.balls.find(b=>!b.g)||S.balls[0];if(keep){keep.g=0;for(const o of S.balls)if(o!==keep)parts.push({x:o.x,y:o.y,vx:rnd(60)-30,vy:-rnd(60),a:0,s:4,t:.8,c:'#c9b6ec'});S.balls=[keep]}
+  const gs=roundStart();
   for(const st of d.stars)rings.push({x:st.x,y:st.y,t:1,z:2.2,c:'#b48cff'});shake=.5;tone(196,.5,.12,'sawtooth',98);
   pops.push({x:W/2,y:H*.6,t:1.5,s:`${d.round}周目クリア！`,z:24});
-  guide(`ボスの封印！　球が1つに戻った（あと${ROUNDS-d.round}周）`,2.6);
+  guide(d.wayNow?`最後の周！　${WJA[d.wayNow]}`:`ボスの封印！　球が1つに戻った（あと${d.rounds-d.round}周）`+(d.round===1&&gs.length?`　ギミック：${gs.join('・')}`:''),3);
 }
 // ---- アイテムのおためし：本物のゲームで、そのアイテムだけが落ちてくる。ハートは減らず、壁も降りない。コイン・経験値・記録なし
 let prac=null;
@@ -966,12 +1184,13 @@ function damage(b,pow){
   S.combo++;S.heat=Math.min(S.heat+.0006,.25);S.score+=10*Math.min(1+Math.floor(S.combo/10),10);
   if(S.combo%50===0)pops.push({x:clamp(x,60,W-60),y:Math.max(y,40),t:1.1,s:S.combo+'連続！',z:22});
   for(let n=0;n<5&&parts.length<320;n++)parts.push({x:x+rnd(16)-8,y:y+rnd(8)-4,vx:rnd(260)-130,vy:60-rnd(240),a:rnd(6),s:2.5+rnd(4),t:1,c:b.t==='b'?(Math.random()<.5?'#fff':'#222'):b.t==='B'?(Math.random()<.5?'#fff':'#111'):COL[b.k]});
-  if(S.fever<=0&&++S.gauge>=FULL){S.gauge=0;S.fever=5;freeze=calm?0:.12;shake=1;pops.push({x:W/2,y:H*.62,t:1.5,s:'フィーバー！',z:38});tone(262,.5,.12,'sawtooth',1047)}
+  if(S.fever<=0&&(S.gauge+=1+orbB(0))>=FULL){S.gauge=0;S.fever=5;freeze=calm?0:.12;shake=1;pops.push({x:W/2,y:H*.62,t:1.5,s:'フィーバー！',z:38});tone(262,.5,.12,'sawtooth',1047)}
   if(S.fever>0){S.fc=(S.fc||0)+1;earn(ph()==='bonus'?Math.max(1,Math.round(feverCoin(S.fc)*.12)):feverCoin(S.fc),x,y)}
-  else if(!S.prac&&Math.random()<.03&&(S.coins||(S.coins=[])).length<6)S.coins.push({x:clamp(x,12,W-12),y,ph:rnd(6)});
+  if(S.dun&&S.dun.week!=null&&b.k===S.dun.col&&b.t==='n'&&Math.random()<.02)(S.frags||(S.frags=[])).push({x:clamp(x,12,W-12),y,ph:rnd(6)});
+  if(S.fever>0){}else if(!S.prac&&Math.random()<.03&&(S.coins||(S.coins=[])).length<6)S.coins.push({x:clamp(x,12,W-12),y,ph:rnd(6)});
   if(!S.prac&&wal.main&&wal.col[wal.main]&&(S.xb=(S.xb||0)+1)>=10){S.xb=0;if(addExp(wal.main,1))pops.push({x:W/2,y:H*.5,t:1.5,s:`${CATI[wal.main].ja} Lv${wal.col[wal.main].lv}！`,z:20})}
   S.dry++;
-  if(!S.prac&&(Math.random()<(CX()?.056:.028)||S.dry>=(CX()?22:45))&&S.items.length<(CX()?6:4)){
+  if(!S.prac&&(Math.random()<(CX()?.056:.028)*(1+orbB(4))||S.dry>=(CX()?22:45))&&S.items.length<(CX()?6:4)){
     S.dry=0;const ks=ph()==='bonus'?['M']:Object.keys(ITEMS).filter(k=>A()||k!=='T');let q=rnd(ks.reduce((a,k)=>a+ITEMS[k][3],0));const k=ks.find(k=>(q-=ITEMS[k][3])<0)||'W';S.items.push({x:clamp(x,16,W-16),y,k,ph:rnd(6)});
   }
   if(b.t==='b'||b.t==='B'){
@@ -1040,9 +1259,9 @@ function update(dt){
   const due=[];queue=queue.filter(q=>(q.t-=dt)>0||(due.push(q),false));for(const q of due)damage(q.b,q.p);
   if(S.stuck){S.balls[0].x=S.px;S.balls[0].y=PY-R;return}
   const hasB=S.blocks.some(b=>b.t!=='s');if(hasB)S.stopT=Math.max(0,(S.stopT||0)-dt);
-  for(const t of ['wideT','pierceT','fever','gunT','magT'])S[t]=Math.max(0,(S[t]||0)-dt);
+  for(const t of ['wideT','pierceT','fever','gunT','magT','shrinkT'])S[t]=Math.max(0,(S[t]||0)-dt);
   if(!S.wideT)S.wide=0;
-  const v=(CX()?(285+level()*10)*1.2:Math.min(285+level()*6,375))*(1+S.heat)*dt,n=Math.ceil(v/4);
+  const lvN=1+Math.floor(dDepth()/40),v=(CX()?(285+lvN*10)*1.2:Math.min(285+lvN*6,375))*(S.dun?S.dun.speed||1:1)*(1-orbB(1))*(1+S.heat)*dt,n=Math.ceil(v/4);
   for(const b of S.balls){
     b.idle+=dt;if(b.idle>7){const a=rnd(.8)-.4,x=b.dx;b.dx=x*Math.cos(a)-b.dy*Math.sin(a);b.dy=x*Math.sin(a)+b.dy*Math.cos(a);b.idle=4}
     unit(b);for(let i=0;i<n;i++)moveBall(b,v/n);
@@ -1058,6 +1277,8 @@ function update(dt){
   if(S.fever<=0)S.fc=0;
   for(const c of S.coins||[]){if(S.magT>0)c.x+=clamp(S.px-c.x,-260*dt,260*dt);c.y+=135*dt;if(c.y>PY-9&&c.y<PY+PH+7&&Math.abs(c.x-S.px)<padW()/2+10){c.y=9999;earn(50,c.x,PY-10);tone(1319,.09,.07,'square',1760);pops.push({x:clamp(c.x,30,W-30),y:PY-20,t:.8,s:'+50'})}}
   if(S.coins)S.coins=S.coins.filter(c=>c.y<H+12);
+  for(const c of S.frags||[]){if(S.magT>0)c.x+=clamp(S.px-c.x,-260*dt,260*dt);c.y+=120*dt;if(c.y>PY-10&&c.y<PY+PH+8&&Math.abs(c.x-S.px)<padW()/2+11){c.y=9999;gainFrag(S.dun.week);tone(1175,.12,.08,'triangle',1568);pops.push({x:clamp(c.x,40,W-40),y:PY-22,t:1,s:'かけら＋1'})}}
+  if(S.frags)S.frags=S.frags.filter(c=>c.y<H+12);
   S.guard=Math.max(0,(S.guard||0)-dt);if((S.chainT-=dt)<=0)S.chainN=0;
   if(S.dun){bossUpdate(dt);if(S.mode!=='play')return}
   const bonus=ph()==='bonus';
@@ -1065,7 +1286,7 @@ function update(dt){
   else if(A()&&!bonus&&S.guard<=0&&!(S.stopT>0&&S.blocks.some(b=>b.t!=='s'))){
     // 壁が降りる。下がスカスカなら早送り
     let low=0;for(const b of S.blocks)if(b.t!=='s')low=Math.max(low,b.r);
-    S.off+=(CX()?(2.5+S.depth*.05)*1.5:Math.min(2.5+S.depth*.03,12)*(S.dun?S.dun.slow||.7:1))*(top()+(low+1)*BH<OY+80?3:1)*dt;
+    S.off+=(CX()?(2.5+S.depth*.05)*1.5:Math.min(2.5+dDepth()*.03,12)*(S.dun?(S.dun.slow||.7)*(S.dun.speed||1):1))*(1-orbB(3))*(top()+(low+1)*BH<OY+80?3:1)*dt;
   }else if(!A()||bonus){
     // 掘り進んだぶんだけ画面が上へ進む（はぐれた3個までは無視）
     const bot=S.blocks.filter(b=>b.t!=='s').map(b=>b.r).sort((a,b)=>b-a),edge=bot.length>3?bot[3]:bot.length?bot[bot.length-1]:-9;
@@ -1119,14 +1340,18 @@ function draw(dt){
   g.fillStyle=hotNow?'#4a3209':'#1d0f3b';for(let y=0;y<H;y+=20)for(let x=0;x<W;x+=20)g.fillRect(x+1,y+1,18,18);
   if(shake>0){shake=Math.max(0,shake-dt*4);if(!calm)g.translate((rnd(6)-3)*shake,(rnd(6)-3)*shake)}
   if(S.dun&&(S.dun.ph==='boss'||S.dun.ph==='bonus')){
-    const d=S.dun,done=d.ph==='bonus',tw=.85+.15*Math.sin(performance.now()/300),TIER=['#9a8cc4','#fff6d6','#ffe680','#ffd23f'];
-    const LV=i=>done?ROUNDS:d.round+(d.on[i]?1:0);
-    for(const [a,b] of d.lines){const lv=Math.min(LV(a),LV(b));g.globalAlpha=.35+.15*lv;g.strokeStyle=TIER[lv];g.lineWidth=1.5+lv*.5;g.beginPath();g.moveTo(d.stars[a].x,d.stars[a].y);g.lineTo(d.stars[b].x,d.stars[b].y);g.stroke();g.globalAlpha=1}
-    d.stars.forEach((st,i)=>{const lv=LV(i),p=lv/ROUNDS;
-      g.globalAlpha=(.1+.3*p)*tw;g.fillStyle=TIER[lv];g.beginPath();g.arc(st.x,st.y,24+16*p,0,7);g.fill();g.globalAlpha=1;
-      g.fillStyle=TIER[lv];g.beginPath();for(let j=0;j<10;j++){const a=-Math.PI/2+j*Math.PI/5,rr=j%2?4.2:10;g.lineTo(st.x+Math.cos(a)*rr,st.y+Math.sin(a)*rr)}g.closePath();g.fill();
-      if(!done)for(let j=0;j<ROUNDS;j++){g.fillStyle=j<lv?'#ffd23f':'#4a3a6e';g.beginPath();g.arc(st.x-12+j*12,st.y+22,3,0,7);g.fill()}
+    const d=S.dun,done=d.ph==='bonus',T=performance.now(),tw=.85+.15*Math.sin(T/300),TIER=['#9a8cc4','#fff6d6','#ffe680','#ffd23f'],R=d.rounds||3;
+    const P=i=>done?1:(d.round+(d.on[i]?1:0))/R,tier=p=>Math.min(3,Math.ceil(p*3-1e-9));
+    for(const [a,b] of d.lines){const lv=tier(Math.min(P(a),P(b)));g.globalAlpha=.35+.15*lv;g.strokeStyle=TIER[lv];g.lineWidth=1.5+lv*.5;g.beginPath();g.moveTo(d.stars[a].x,d.stars[a].y);g.lineTo(d.stars[b].x,d.stars[b].y);g.stroke();g.globalAlpha=1}
+    d.stars.forEach((st,i)=>{const p=P(i),lv=tier(p),tg=done||d.tg[i],nx=!done&&d.wayNow==='order'&&d.seq[d.next]===i;
+      g.globalAlpha=(tg?(.1+.3*p)*tw:.06);g.fillStyle=TIER[lv];g.beginPath();g.arc(st.x,st.y,24+16*p,0,7);g.fill();g.globalAlpha=tg?1:.35;
+      g.fillStyle=d.on[i]||done?TIER[Math.max(1,lv)]:tg?'#fff6d6':'#6d5f96';g.beginPath();for(let j=0;j<10;j++){const a=-Math.PI/2+j*Math.PI/5,rr=j%2?4.2:10;g.lineTo(st.x+Math.cos(a)*rr,st.y+Math.sin(a)*rr)}g.closePath();g.fill();g.globalAlpha=1;
+      if(!done&&tg&&!d.on[i]&&d.hp[i]>1){g.strokeStyle='#c9d3e0';g.lineWidth=2.5;g.beginPath();g.arc(st.x,st.y,13,0,7);g.stroke()}
+      if(!done&&d.on[i]&&act('fade')){g.strokeStyle='#ffd23f';g.lineWidth=2;g.beginPath();g.arc(st.x,st.y,14,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,d.litT[i])/10);g.stroke()}
+      if(nx){g.globalAlpha=.5+.5*Math.sin(T/120);g.strokeStyle='#ff6b9a';g.lineWidth=3;g.beginPath();g.arc(st.x,st.y,17,0,7);g.stroke();g.globalAlpha=1}
+      if(!done&&R<=6&&tg)for(let j=0;j<R;j++){g.fillStyle=j<d.round+(d.on[i]?1:0)?'#ffd23f':'#4a3a6e';g.beginPath();g.arc(st.x-(R-1)*5+j*10,st.y+22,2.6,0,7);g.fill()}
       if(d.tut)txt('北極星',st.x,st.y-22,12,done?'#ffd23f':'#c9b6ec')});
+    if(!done&&d.wayNow)txt(d.wayNow==='fever'?'フィーバーで灯す':d.wayNow==='white'?'白い球で灯す':'順番に灯す',W/2,34,12,'#ff9ac0');
   }
   for(const b of S.blocks){drawBlock(b,k);if(b.lit>0)b.lit=Math.max(0,b.lit-dt*7)}
   box(0,0,W,22,0,hotNow?'#3a2706':'#170b30');box(8,8,W-16,8,4,'rgba(0,0,0,.35)');{const full=Math.min(1,hotNow?S.fever/5:S.gauge/FULL);if(full>.01)box(8,8,Math.max(8,(W-16)*full),8,4,hotNow?'#ffd23f':'#c77dff')}
@@ -1148,6 +1373,8 @@ function draw(dt){
   if(S.shots)for(const o of S.shots){box(o.x-1.5,o.y-9,3,12,1.5,'#7cff9e')}
   const now=performance.now()/1000;
   for(const i of S.items){const sw=Math.sin(now*5+(i.ph||0));g.save();g.translate(i.x+sw*2.5,i.y);g.rotate(sw*.18);g.drawImage(badge(i.k,k),-15,-15,30,30);g.restore()}
+  if(S.dun&&S.dun.week!=null)for(const c of S.frags||[]){const col=WEEK[S.dun.week][3],y=c.y,x=c.x+Math.sin(now*4+c.ph)*2;g.save();g.translate(x,y);g.rotate(now*2+c.ph);g.fillStyle='#fff';g.beginPath();g.moveTo(0,-10);g.lineTo(8,0);g.lineTo(0,10);g.lineTo(-8,0);g.fill();g.fillStyle=col;g.beginPath();g.moveTo(0,-7.5);g.lineTo(5.5,0);g.lineTo(0,7.5);g.lineTo(-5.5,0);g.fill();g.restore()}
+  if(S.dun&&S.dun.rocks)for(const o of S.dun.rocks){g.save();g.translate(o.x,o.y);g.rotate(o.a);g.fillStyle='#6b4a33';g.beginPath();for(let j=0;j<7;j++){const a=j/7*Math.PI*2,rr=j%2?8:11;g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.fill();g.fillStyle='#9a6b48';g.beginPath();g.arc(-3,-3,3,0,7);g.fill();g.restore();g.globalAlpha=.35;g.strokeStyle='#ff8a1f';g.lineWidth=2;g.beginPath();g.moveTo(o.x,o.y-14);g.lineTo(o.x,o.y-34);g.stroke();g.globalAlpha=1}
   for(const c of S.coins||[])drawCoin(c.x+Math.sin(now*4+c.ph)*2,c.y,8);
   if(fly.length){const r=$('cn').getBoundingClientRect(),cr=cv.getBoundingClientRect(),s=cv.clientWidth/W,TX=(r.left+8-cr.left)/s,TY=(r.top+r.height/2-cr.top)/s;
     for(const f of fly){f.t+=dt*2;const e=f.t*f.t;drawCoin(f.x0+(TX-f.x0)*e,f.y0+(TY-f.y0)*e,5)}fly=fly.filter(f=>f.t<1)}
@@ -1187,7 +1414,7 @@ function start(d){
   size();const ro=new ResizeObserver(size);ro.observe(app);requestAnimationFrame(t=>{last=t;frame(t)});
 }
 // ---- オフライン用の仕組みと、更新のお知らせ（タイトル画面でだけ出す）
-const VER='2.0';$('ver').textContent='ver '+VER;
+const VER='2.1';$('ver').textContent='ver '+VER;
 let waiting=null,reloading=false;
 const showUpd=()=>{$('upd').hidden=!(waiting&&!$('title').hidden)};
 new MutationObserver(showUpd).observe($('title'),{attributes:true,attributeFilter:['hidden']});
