@@ -569,7 +569,7 @@ function makeStage(n,rows){
   return out;
 }
 const at=(c,r)=>grid[r*COLS+c];
-function index(){grid=[];for(const b of S.blocks)grid[b.r*COLS+b.c]=b}
+function index(){grid=[];let dup=0;for(const b of S.blocks){const i=b.r*COLS+b.c;if(grid[i]){b.dup=1;dup=1}else grid[i]=b}if(dup)S.blocks=S.blocks.filter(b=>!b.dup)} // 同じマスに2つ重なったら1つにする
 const level=()=>1+Math.floor(S.depth/40);
 function nextRow(){
   if(!S.feed.length){
@@ -1083,7 +1083,7 @@ function bossUpdate(dt){
     if(act('fade'))d.stars.forEach((st,i)=>{if(d.on[i]&&(d.litT[i]-=dt)<=0){d.on[i]=0;d.hp[i]=act('iron')?2:1;rings.push({x:st.x,y:st.y,t:.6,z:.6,c:'#6d55a6'});if(d.wayNow==='order')d.next=Math.max(0,d.seq.findIndex(j=>!d.on[j]))}});
     if(act('shield')&&(d.shT-=dt)<=0){d.shT=9;let add=0;
       d.stars.forEach((st,i)=>{if(!d.tg[i]||d.on[i])return;const c0=Math.floor((st.x-OX)/BW),r0=Math.floor((st.y-top())/BH);
-        for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++){if(Math.max(Math.abs(dr),Math.abs(dc))!==2)continue;const c=c0+dc,r=r0+dr;if(c<0||c>=COLS||r<0||at(c,r))continue;S.blocks.push({c,r,hp:1,t:'n',k:ri(NC),lit:1});add++}});
+        for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++){if(Math.max(Math.abs(dr),Math.abs(dc))!==2)continue;const c=c0+dc,r=r0+dr;if(c<0||c>=COLS||r<0||at(c,r))continue;const nb={c,r,hp:1,t:'n',k:ri(NC),lit:1};S.blocks.push(nb);grid[r*COLS+c]=nb;add++}});
       if(add){index();tone(300,.2,.06,'triangle',600)}}
     if(act('meteor')){if((d.rkT-=dt)<=0){d.rkT=4.5;d.rocks.push({x:20+rnd(W-40),y:-12,a:0})}}
     for(const o of d.rocks){o.y+=170*dt;o.a+=dt*3;if(o.y>PY-8&&o.y<PY+PH+8&&Math.abs(o.x-S.px)<padW()/2+8){o.y=H+99;S.shrinkT=5;shake=.4;tone(120,.25,.12,'square',60);guide('隕石が当たった！　バーが縮んだ',1.6)}}
@@ -1417,7 +1417,7 @@ function start(d){
   size();const ro=new ResizeObserver(size);ro.observe(app);requestAnimationFrame(t=>{last=t;frame(t)});
 }
 // ---- オフライン用の仕組みと、更新のお知らせ（タイトル画面でだけ出す）
-const VER='2.5';$('ver').textContent='ver '+VER;
+const VER='2.6';$('ver').textContent='ver '+VER;
 let waiting=null,reloading=false;
 const showUpd=()=>{$('upd').hidden=!(waiting&&!$('title').hidden)};
 new MutationObserver(showUpd).observe($('title'),{attributes:true,attributeFilter:['hidden']});
