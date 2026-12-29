@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Zodiac Break">
 <script>{const ok=['ball','aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];let id=new URLSearchParams(location.search).get('icon');if(!ok.includes(id))id='ball';
-document.write(`<link id="touch" rel="apple-touch-icon" href="icons/${id}-180.png"><link id="fav" rel="icon" href="icons/${id}-192.png"><link id="mani" rel="manifest" href="manifest-${id}.webmanifest">`)}</script>
+document.write(`<link id="touch" rel="apple-touch-icon" href="icons/${id}-180.png"><link id="fav" rel="icon" href="icons/${id}-192.png">`+(/iPhone|iPad|iPod/.test(navigator.userAgent)&&new URLSearchParams(location.search).has('d')?'':`<link id="mani" rel="manifest" href="manifest-${id}.webmanifest">`))} // iPhoneの引き継ぎリンクは、マニフェストを付けると追加したときにデータの部分が落ちる</script>
 <style>
 /* VOICE ゲーム / IDEA Purple Mine ∞ の姉妹作。紫の夜の盤面に光るタイル
    PICTURE 盤面そのもの / COLOUR 深い紫の地、藤・桃・菫・水色・白藤のタイル、フィーバーだけ金
@@ -189,22 +189,13 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
 #toast img{width:38px;height:38px;flex:none}
 #toast small{display:block;font-size:11px;font-weight:900;color:#8b4dff}
 #toast b{font-size:14px;white-space:nowrap}
-#icons,#howto{position:absolute;inset:0;overflow:auto;touch-action:pan-y;background:var(--ink);color:#24123f;padding:max(24px,env(safe-area-inset-top)) 18px 28px;display:flex;justify-content:center}
-#icons[hidden],#howto[hidden]{display:none}
-#icons .in,#howto .in{width:100%;max-width:480px}
+#howto{position:absolute;inset:0;overflow:auto;touch-action:pan-y;background:var(--ink);color:#24123f;padding:max(24px,env(safe-area-inset-top)) 18px 28px;display:flex;justify-content:center}
+#howto[hidden]{display:none}
+#howto .in{width:100%;max-width:480px}
 .wide{width:100%;min-height:52px;margin-top:14px;border-radius:12px;background:#e2d6f7;font-size:15px;font-weight:800;display:flex;align-items:center;gap:10px;padding:0 12px}
 .wide img{width:36px;height:36px;border-radius:9px}
 .wide.main{background:var(--red);color:#fff;justify-content:center;box-shadow:0 4px 0 #5a24c2}
 .note{font-size:13px;margin:8px 0 0;color:#4a3a6e}
-#iconGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-#iconGrid button{background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#24123f}
-#iconGrid img,#iconGrid i{width:100%;max-width:96px;aspect-ratio:1;border-radius:22%;display:block}
-#iconGrid i{background:#2a1650;color:#7d6aa3;display:grid;place-items:center;font-style:normal;font-size:34px;font-weight:900}
-#iconGrid [aria-current=true] img{outline:4px solid var(--red);outline-offset:2px}
-#iconGrid button:disabled{cursor:default;color:#8a7cab}
-.pick{display:flex;align-items:center;gap:14px;margin-top:6px}
-.pick img{width:72px;height:72px;border-radius:16px}
-.pick b{font-size:20px}
 #howto ol{margin:6px 0 0;padding-left:1.3em;font-size:14px;line-height:1.7}
 #items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;margin-top:12px;font-size:13px;font-weight:600}
 #items .itm,.tItems .itm{display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 8px 4px 4px;border-radius:10px;background:#e2d6f7;color:#24123f;font-size:12px;font-weight:700;text-align:left;white-space:nowrap}
@@ -367,7 +358,7 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
   <div class="head"><h1>設定</h1><button class="back" id="back">もどる</button></div>
   <div class="row">効果音<div class="seg" id="snd"><button data-v="0">オフ</button><button data-v="1">オン</button></div></div>
   <div class="row">スキルボタン<div class="seg" id="skL"><button data-v="1">左</button><button data-v="0">右</button></div></div>
-  <button class="wide" id="openIcons"><img id="curIcon" alt="" src="icons/ball-192.png">ホーム画面のアイコンを変更</button>
+  <button class="wide" id="openMove">データの引き継ぎ</button>
   <h2>アイテム一覧</h2><p class="inote">タップすると、そのアイテムのおためしプレイができます。</p>
   <div id="items"></div>
  </div></section>
@@ -444,22 +435,14 @@ h2{font-size:15px;margin:18px 0 0;font-weight:900}
  <button id="pracEnd" hidden>おわる</button>
  <div id="guide" hidden aria-live="polite"></div>
  <div id="toast" hidden aria-live="polite"><img id="toastImg" alt=""><div><small>NEW！</small><b id="toastTxt"></b></div></div>
- <section id="icons" hidden><div class="in">
-  <div class="head"><h1>アイコン</h1><button class="back" id="backIcons">もどる</button></div>
-  <div id="iconGrid"></div><p class="note">12星座のアイコンは、十二星座の惑星でその星座のステージをレベル2まで進めるともらえます（2回目以降の挑戦から）。</p>
- </div></section>
  <section id="howto" hidden><div class="in">
-  <div class="head"><h1>アイコンの変え方</h1></div>
-  <div class="pick"><img id="pickImg" alt="" src=""><b id="pickName"></b></div>
-  <p class="note">ホーム画面のアイコンは、アプリを追加し直すと変わります。記録・コイン・星座・ダンジョンの進み具合は、下のリンクで引き継げます（途中のプレイは引き継げません）。</p>
-  <button class="wide main" id="copyLink">新しいアイコン用のリンクをコピー</button>
+  <div class="head"><h1>データの引き継ぎ</h1><button class="back" id="okHow">もどる</button></div>
+  <p class="note">機種変更のときなどに、記録・コイン・星座・オーブ・ダンジョンの進み具合を、リンクで新しいスマホへ移せます（途中のプレイは移せません）。</p>
+  <button class="wide main" id="copyLink">引き継ぎリンクをコピー</button>
   <p class="note" id="copied" aria-live="polite"></p>
-  <h2>iPhone（Safari）</h2>
-  <ol><li>上のボタンでリンクをコピーする</li><li>Safariを開き、アドレスバーに貼り付けて開く</li><li>下の共有ボタン（□に↑）→「ホーム画面に追加」→「追加」</li><li>新しいアイコンが出たら、古いアイコンを長押し →「Appを削除」</li></ol>
-  <h2>Android（Chrome）</h2>
-  <ol><li>上のボタンでリンクをコピーする</li><li>Chromeを開き、アドレスバーに貼り付けて開く</li><li>右上の︙ →「ホーム画面に追加」→「インストール」</li><li>新しいアイコンが出たら、古いアイコンを長押し →「アンインストール」</li></ol>
-  <p class="note">古いアイコンは、必ず新しいアイコンで記録を確かめてから消してください。</p>
-  <button class="wide main" id="okHow">OK</button>
+  <h2>やり方</h2>
+  <ol><li>上のボタンでリンクをコピーする</li><li>メールやメモなどで、新しいスマホへ送る</li><li>新しいスマホで、リンクをSafari（AndroidはChrome）で開く</li><li>iPhone：共有ボタン（□に↑）→「ホーム画面に追加」<br>Android：右上の︙ →「ホーム画面に追加」</li><li>ホーム画面から開いて、記録が移っているか確かめる</li></ol>
+  <p class="note">確かめるまで、元のスマホのアプリは消さないでください。リンクは、コピーした時点のデータです。</p>
  </div></section>
 <div id="imp" hidden><div class="askc" role="dialog" aria-labelledby="impT"><b id="impT">データを引き継ぎますか？</b><p>このアプリにはすでに記録があります。リンクのデータ（コイン・星座・記録）で上書きしますか？</p><div class="askb"><button id="impNo">上書きしない</button><button id="askGo2" class="go">上書きする</button></div></div></div>
 </main>
@@ -764,7 +747,7 @@ function openSet(){setFrom=S.mode;$('title').hidden=true;$('panel').hidden=true;
 $('openSet').onclick=openSet;$('toSet').onclick=openSet;
 $('back').onclick=()=>setMode(setFrom);
 for(const b of document.querySelectorAll('.menu[aria-disabled=true]'))b.onclick=e=>e.preventDefault();
-const busy=()=>!$('col').hidden||!$('gacha').hidden||!$('imp').hidden||!$('smap').hidden||!$('dmap').hidden||!$('dif').hidden||!$('panel').hidden||!$('title').hidden||!$('settings').hidden||!$('icons').hidden||!$('howto').hidden||!$('tut').hidden;
+const busy=()=>!$('col').hidden||!$('gacha').hidden||!$('imp').hidden||!$('smap').hidden||!$('dmap').hidden||!$('dif').hidden||!$('panel').hidden||!$('title').hidden||!$('settings').hidden||!$('howto').hidden||!$('tut').hidden;
 // ---- 遊び方スライド
 {
   const B=['#ff3b3b','#2f7bff','#ffd400','#22c55e','#c38bff','#ff5fb4','#ff8a1f'];
@@ -800,24 +783,10 @@ function newItem(k){opt.seen=opt.seen||[];if(opt.seen.includes(k))return;opt.see
 function nextToast(){const k=toastQ.shift();if(!k){$('toast').hidden=true;toastT=0;return}
   try{$('toastImg').src=badge(k,2).toDataURL()}catch(e){}bk=0;$('toastTxt').textContent=ITEMS[k][1];$('toast').hidden=true;void $('toast').offsetWidth;$('toast').hidden=false;
   toastT=setTimeout(()=>{toastT=0;nextToast()},2500)}
-// ---- アイコン：白い球はいつでも、12星座は手に入れたもの（opt.owned）だけ
-const ICONS=[['ball','白い球'],['aries','牡羊座'],['taurus','牡牛座'],['gemini','双子座'],['cancer','蟹座'],['leo','獅子座'],['virgo','乙女座'],['libra','天秤座'],['scorpio','蠍座'],['sagittarius','射手座'],['capricorn','山羊座'],['aquarius','水瓶座'],['pisces','魚座']];
-const iconNow=()=>{const q=new URLSearchParams(location.search).get('icon');return ICONS.some(i=>i[0]===q)?q:'ball'};
-function showIcon(id){for(const [el,sz] of [['logoIcon',192],['curIcon',192]])$(el).src=`icons/${id}-${sz}.png`}
-showIcon(iconNow());
-let pick='ball';
-function paintIcons(){
-  const own=opt.owned||[];
-  $('iconGrid').innerHTML=ICONS.map(([id,n])=>{const ok=id==='ball'||own.includes(id);
-    return `<button data-id="${id}" ${ok?'':'disabled'} aria-current="${id===iconNow()}">${ok?`<img alt="" src="icons/${id}-192.png">`:'<i>？</i>'}${ok?n:'？？？'}</button>`}).join('');
-}
-$('openIcons').onclick=()=>{paintIcons();$('settings').hidden=true;$('icons').hidden=false;$('icons').scrollTop=0};
-$('backIcons').onclick=()=>{$('icons').hidden=true;$('settings').hidden=false};
-$('iconGrid').onclick=e=>{const b=e.target.closest('button[data-id]');if(!b||b.disabled)return;pick=b.dataset.id;
-  $('pickImg').src=`icons/${pick}-192.png`;$('pickName').textContent=ICONS.find(i=>i[0]===pick)[1];$('copied').textContent='';$('icons').hidden=true;$('howto').hidden=false;$('howto').scrollTop=0};
-// 記録と設定をリンクに入れて、新しいアイコンのアプリへ引き継ぐ
-function shareLink(id){const d=btoa(unescape(encodeURIComponent(JSON.stringify({o:opt,b:bests,w:wal}))));return location.origin+location.pathname+`?icon=${id}&d=${encodeURIComponent(d)}`}
-$('copyLink').onclick=async()=>{const u=shareLink(pick);try{await navigator.clipboard.writeText(u);$('copied').textContent='コピーしました。Safari（AndroidはChrome）に貼り付けて開いてください。'}catch(e){$('copied').textContent='コピーできませんでした。このリンクを長押ししてコピーしてください：'+u}};
+// ---- データの引き継ぎ：記録と設定をリンクに入れて、別のスマホへ移す
+function shareLink(){const d=btoa(unescape(encodeURIComponent(JSON.stringify({o:opt,b:bests,w:wal}))));return location.origin+location.pathname+`?d=${encodeURIComponent(d)}`}
+$('openMove').onclick=()=>{$('copied').textContent='';$('settings').hidden=true;$('howto').hidden=false;$('howto').scrollTop=0};
+$('copyLink').onclick=async()=>{const u=shareLink();try{await navigator.clipboard.writeText(u);$('copied').textContent='コピーしました。新しいスマホへ送ってください。'}catch(e){$('copied').textContent='コピーできませんでした。このリンクを長押ししてコピーしてください：'+u}};
 $('okHow').onclick=()=>{$('howto').hidden=true;$('settings').hidden=false};
 function importLink(){const q=new URLSearchParams(location.search).get('d');
  if(q&&load('bk-took')!==q){let v=null;try{v=JSON.parse(decodeURIComponent(escape(atob(q))))}catch(e){}
@@ -825,8 +794,8 @@ function importLink(){const q=new URLSearchParams(location.search).get('d');
   if(!v||typeof v!=='object')took();
   else{
    const apply=()=>{const o=v.o&&typeof v.o==='object'?v.o:{},arr=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'):[];
-     for(const k of ['spd','snd','line','gv','tutDone'])if(typeof o[k]==='number')opt[k]=o[k];
-     opt.owned=arr(o.owned).filter(x=>ICONS.some(i=>i[0]===x));opt.dunClear=arr(o.dunClear);opt.seen=arr(o.seen);
+     for(const k of ['spd','snd','line','gv','tutDone','skL','skTip'])if(typeof o[k]==='number')opt[k]=o[k];
+     opt.dunClear=arr(o.dunClear);opt.seen=arr(o.seen);
      if(v.b)for(const m of ['A','X'])if(v.b[m])for(const k of ['depth','score'])bests[m][k]=Math.max(0,+v.b[m][k]||0);
      const w=v.w&&typeof v.w==='object'?v.w:{},nw=WAL0();nw.coin=Math.max(0,Math.floor(+w.coin||0));nw.light=Math.max(0,+w.light||0);nw.gift=w.gift?1:0;
      if(Array.isArray(w.frag))nw.frag=nw.frag.map((_,i)=>Math.max(0,+w.frag[i]||0));if(Array.isArray(w.orb))nw.orb=nw.orb.map((_,i)=>Math.max(0,Math.floor(+w.orb[i]||0)));
@@ -861,7 +830,7 @@ const SEAS=Object.fromEntries(Object.entries({"winter":["CMi","Cae","Pyx","Col",
 const SEASON_JA={winter:'冬',spring:'春',summer:'夏',autumn:'秋',north:'北の空'};
 const RARE=n=>n<=4?1:n<=7?2:n<=11?3:n<=16?4:5;
 // ---- ガチャ：1回300,000枚。★は星の数で決まる。ダブりは経験値、Lv99のダブりは30,000枚
-const COST=300000,ZID={Ari:'aries',Tau:'taurus',Gem:'gemini',Cnc:'cancer',Leo:'leo',Vir:'virgo',Lib:'libra',Sco:'scorpio',Sgr:'sagittarius',Cap:'capricorn',Aqr:'aquarius',Psc:'pisces'};
+const COST=300000;
 const GT=[['r1',30],['r2',22],['r3',15],['r4',8],['r5',2],['zod',3],['frag',20]],HI=['r3','r4','r5','zod'];
 const POOL={r1:[],r2:[],r3:[],r4:[],r5:[],zod:[]};for(const c of CAT)(c.g==='zodiac'?POOL.zod:POOL['r'+RARE(c.n)]).push(c.id);
 const DUPX={r1:100,r2:200,r3:400,r4:800,r5:1600,zod:1000},RANK={light:8,r5:7,zod:6,r4:5,r3:4,r2:3,frag:2,r1:1};
@@ -1133,15 +1102,13 @@ function lapEnd(){
   if(d.key==='polaris'&&!wal.gift){gift=COST;wal.gift=1}
   if(S.hold)wal.coin+=S.coin;wal.coin+=rw+gift;S.coin+=rw;S.hold=0;
   const got=d.star||'';d.star=''; // got＝★を受け止めた、miss＝逃した
-  // 十二星座の惑星をレベル2まで終えると、その星座のホーム画面アイコン
-  let icon='';if(d.zod!=null&&d.lv>=2){const ic=ZID[d.cid];if(!(opt.owned||[]).includes(ic)){opt.owned=[...new Set([...(opt.owned||[]),ic])];icon=ic}}
   d.reward={run:S.coin-rw,rw,gift,got};saveWal();
   opt.dunClear=[...new Set([...(opt.dunClear||[]),d.key])];store('bk-opt',opt);
   if(!S.loop){d.ph='clear';setMode('clear');return}
   d.lv++;lapSetup();d.ph='road';d.d0=S.depth;d.goal=S.depth+d.goalBase;d.round=0;d.arrow=null;d.rocks=[];d.on=d.stars.map(()=>0);d.tg=d.stars.map(()=>1);
   for(const st of d.stars){st.x=st.bx;st.y=st.by}
   pops.push({x:W/2,y:H*.55,t:2,s:`レベル${d.lv}！`,z:34});tone(523,.5,.12,'triangle',1047);
-  guide((icon?`${CATI[d.cid].ja}のアイコンをゲット！（設定から変えられます）　`:'')+(d.lv>3?'壁と球が速くなった！':'ギミックが増えた！')+`　コイン ＋${rw.toLocaleString()}`,4);
+  guide((d.lv>3?'壁と球が速くなった！':'ギミックが増えた！')+`　コイン ＋${rw.toLocaleString()}`,4);
 }
 function gainFrag(c){const o=wal.orb[c];addFrag(c,1);S.dun.frag++;if(wal.orb[c]>o)pops.push({x:W/2,y:H*.5,t:1.6,s:`${WEEK[c][2]}のオーブが完成！`,z:22})}
 function bossUpdate(dt){
@@ -2022,7 +1989,7 @@ function start(d){
   size();const ro=new ResizeObserver(size);ro.observe(app);requestAnimationFrame(t=>{last=t;frame(t)});
 }
 // ---- オフライン用の仕組みと、更新のお知らせ（タイトル画面でだけ出す）
-const VER='3.1';$('ver').textContent='ver '+VER;
+const VER='3.2';$('ver').textContent='ver '+VER;
 let waiting=null,reloading=false;
 const showUpd=()=>{$('upd').hidden=!(waiting&&!$('title').hidden)};
 new MutationObserver(showUpd).observe($('title'),{attributes:true,attributeFilter:['hidden']});
